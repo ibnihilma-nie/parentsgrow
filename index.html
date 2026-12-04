@@ -1,0 +1,2886 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParentGrow — Ekosistem Pendidikan Parenting Berkelanjutan</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Nunito untuk nuansa hangat, ramah, modern -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Nunito"', 'sans-serif'],
+                    },
+                    colors: {
+                        sage: {
+                            50: '#F4F7F5',
+                            100: '#E3ECE6',
+                            200: '#C6D9CD',
+                            300: '#9EBFAC',
+                            400: '#74A087',
+                            500: '#538368',
+                            600: '#406852',
+                            700: '#345443',
+                        },
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#FAF5EB',
+                            200: '#F3E9D6',
+                            300: '#E8D6B5',
+                        },
+                        softblue: {
+                            50: '#F0F6FA',
+                            100: '#DCEAF4',
+                            200: '#BBD6EA',
+                            500: '#4A89B8',
+                            600: '#386D96',
+                        },
+                        peach: {
+                            50: '#FFF6F2',
+                            100: '#FFE8DE',
+                            200: '#FFD0BD',
+                            400: '#FF9870',
+                            500: '#F47645',
+                        },
+                        mustard: {
+                            100: '#FEF3C7',
+                            400: '#FBBF24',
+                            500: '#EAB308',
+                            600: '#CA8A04',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(83, 131, 104, 0.08)',
+                        'card': '0 4px 20px -2px rgba(45, 55, 72, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #2D3748;
+            overflow-x: hidden;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF5EB;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C6D9CD;
+            border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #74A087;
+        }
+
+        .tab-active {
+            background-color: #538368;
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(83, 131, 104, 0.25);
+        }
+
+        .glass-nav {
+            background: rgba(253, 251, 247, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+
+        /* Custom SVG patterns & blob shapes */
+        .blob-bg {
+            border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sage-200 selection:text-sage-700">
+
+    <!-- ==================== NOTIFICATION TOAST ==================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== HEADER & NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-cream-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigateTo('home')">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sage-500 to-sage-600 flex items-center justify-center text-white shadow-md">
+                        <i data-lucide="sprout" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl md:text-2xl tracking-tight text-sage-700">Parent<span class="text-peach-500">Grow</span></span>
+                        <span class="hidden sm:block text-[10px] font-medium text-slate-500 -mt-1 tracking-wide">Lifelong Family Ecosystem</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden xl:flex items-center gap-1 bg-cream-100/80 p-1.5 rounded-2xl border border-cream-200" id="desktop-nav">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-sage-700">Home</button>
+                    <button onclick="navigateTo('stages')" data-nav="stages" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-sage-700">Tahapan Usia</button>
+                    <button onclick="navigateTo('academy')" data-nav="academy" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-sage-700">Academy</button>
+                    <button onclick="navigateTo('simulator')" data-nav="simulator" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-sage-700">Simulator</button>
+                    <button onclick="navigateTo('reflection')" data-nav="reflection" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-sage-700">Reflection</button>
+                    <button onclick="navigateTo('community')" data-nav="community" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-sage-700">Community</button>
+                    <button onclick="navigateTo('events')" data-nav="events" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-sage-700">Events</button>
+                    <button onclick="navigateTo('experts')" data-nav="experts" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-sage-700">Expert Corner</button>
+                </nav>
+
+                <!-- Right Actions: Role Indicator & Profile -->
+                <div class="flex items-center gap-2.5">
+                    <!-- Role Switcher Pill -->
+                    <div class="hidden sm:flex items-center bg-softblue-50 border border-softblue-200 rounded-xl px-2.5 py-1.5 text-xs">
+                        <span class="text-slate-500 mr-1.5">Mode:</span>
+                        <select id="header-role-select" onchange="switchRole(this.value)" class="bg-transparent font-bold text-softblue-600 focus:outline-none cursor-pointer">
+                            <option value="parent">Parent (Bunda Rina)</option>
+                            <option value="expert">Expert (Dr. Nadya)</option>
+                            <option value="admin">Admin Platform</option>
+                        </select>
+                    </div>
+
+                    <button onclick="navigateTo('profile')" data-nav="profile" class="nav-btn flex items-center gap-2 bg-white hover:bg-sage-50 border border-cream-200 px-3 py-2 rounded-2xl shadow-sm transition-all">
+                        <div id="header-avatar" class="w-7 h-7 rounded-full bg-peach-400 text-white font-bold text-xs flex items-center justify-center">R</div>
+                        <span class="text-sm font-semibold text-slate-700 hidden md:inline" id="header-username">Profil</span>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button onclick="toggleMobileMenu()" class="xl:hidden p-2.5 rounded-xl bg-cream-100 text-slate-700 hover:bg-cream-200">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-cream-50 border-b border-cream-200 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <div class="grid grid-cols-2 gap-2 pt-2">
+                <button onclick="navigateTo('home'); toggleMobileMenu()" class="mobile-nav-btn text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-white border border-cream-200">🏠 Home</button>
+                <button onclick="navigateTo('stages'); toggleMobileMenu()" class="mobile-nav-btn text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-white border border-cream-200">🌱 Tahapan Usia</button>
+                <button onclick="navigateTo('academy'); toggleMobileMenu()" class="mobile-nav-btn text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-white border border-cream-200">🎓 Parenting Academy</button>
+                <button onclick="navigateTo('simulator'); toggleMobileMenu()" class="mobile-nav-btn text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-white border border-cream-200">🎭 Simulator</button>
+                <button onclick="navigateTo('reflection'); toggleMobileMenu()" class="mobile-nav-btn text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-white border border-cream-200">🪞 Reflection</button>
+                <button onclick="navigateTo('community'); toggleMobileMenu()" class="mobile-nav-btn text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-white border border-cream-200">💬 Community</button>
+                <button onclick="navigateTo('events'); toggleMobileMenu()" class="mobile-nav-btn text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-white border border-cream-200">📅 Offline Events</button>
+                <button onclick="navigateTo('experts'); toggleMobileMenu()" class="mobile-nav-btn text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-white border border-cream-200">🩺 Expert Corner</button>
+            </div>
+            <div class="pt-2 border-t border-cream-200 flex items-center justify-between px-2">
+                <span class="text-xs font-semibold text-slate-500">Simulasi Peran:</span>
+                <select onchange="switchRole(this.value)" id="mobile-role-select" class="bg-white border border-cream-300 rounded-lg px-2 py-1 text-xs font-bold text-sage-700">
+                    <option value="parent">Parent (Bunda Rina)</option>
+                    <option value="expert">Expert (Dr. Nadya)</option>
+                    <option value="admin">Admin Platform</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <main id="app-content" class="min-h-[80vh]">
+        <!-- Dynamic views will be injected here -->
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-sage-700 text-cream-50 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-peach-400 flex items-center justify-center text-white">
+                            <i data-lucide="sprout" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-display font-extrabold text-2xl text-white">ParentGrow</span>
+                    </div>
+                    <p class="text-sage-100 text-sm leading-relaxed">
+                        Ekosistem belajar sepanjang hayat bagi orang tua Indonesia. Mendampingi setiap langkah tumbuh kembang anak dari fase persiapan hingga dewasa muda dengan ilmu berbasis ahli dan empati.
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <span class="px-3 py-1 bg-sage-600 rounded-full text-xs font-medium text-sage-100">🌱 Berbasis Sains & Empati</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white text-base mb-4">Tahapan Usia Anak</h4>
+                    <ul class="space-y-2.5 text-sm text-sage-100">
+                        <li><button onclick="openStageDetail('pre-parenting')" class="hover:text-peach-200 transition">1. Pre-Parenting (Persiapan)</button></li>
+                        <li><button onclick="openStageDetail('infancy')" class="hover:text-peach-200 transition">2. Infancy (0–2 Tahun)</button></li>
+                        <li><button onclick="openStageDetail('golden-age')" class="hover:text-peach-200 transition">3. Golden Age (3–6 Tahun)</button></li>
+                        <li><button onclick="openStageDetail('childhood')" class="hover:text-peach-200 transition">4. Childhood (7–12 Tahun)</button></li>
+                        <li><button onclick="openStageDetail('adolescence')" class="hover:text-peach-200 transition">5. Adolescence (13–18 Tahun)</button></li>
+                        <li><button onclick="openStageDetail('emerging-adulthood')" class="hover:text-peach-200 transition">6. Emerging Adulthood (19–24 Tahun)</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white text-base mb-4">Ekosistem Belajar</h4>
+                    <ul class="space-y-2.5 text-sm text-sage-100">
+                        <li><button onclick="navigateTo('academy')" class="hover:text-peach-200 transition">Parenting Academy</button></li>
+                        <li><button onclick="navigateTo('simulator')" class="hover:text-peach-200 transition">Simulator Pola Asuh</button></li>
+                        <li><button onclick="navigateTo('reflection')" class="hover:text-peach-200 transition">Self-Reflection Orang Tua</button></li>
+                        <li><button onclick="navigateTo('community')" class="hover:text-peach-200 transition">Komunitas & Fatherhood</button></li>
+                        <li><button onclick="navigateTo('events')" class="hover:text-peach-200 transition">Seminar & Workshop Offline</button></li>
+                    </ul>
+                </div>
+
+                <div class="bg-sage-600/60 p-5 rounded-3xl border border-sage-500/40">
+                    <h4 class="font-display font-bold text-white text-base mb-2">Butuh Panduan Cepat?</h4>
+                    <p class="text-xs text-sage-100 mb-4 leading-relaxed">Atur usia anak Anda di profil untuk mendapatkan rekomendasi materi dan workshop offline yang paling relevan.</p>
+                    <button onclick="navigateTo('profile')" class="w-full py-2.5 px-4 bg-peach-400 hover:bg-peach-500 text-white font-bold text-sm rounded-xl transition shadow-sm">
+                        Sesuaikan Tahap Anak
+                    </button>
+                </div>
+            </div>
+
+            <div class="border-t border-sage-600 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-sage-200 gap-4">
+                <p>© 2026 ParentGrow — Parenting Lifelong Learning Ecosystem. Prototype Edukasi Keluarga.</p>
+                <p>Dibuat dengan hangat untuk Ayah & Bunda Indonesia 💛</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== INTERACTIVE MODAL SYSTEM ==================== -->
+    <div id="global-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-cream-200 p-6 md:p-8 relative">
+            <button onclick="closeModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-cream-100 hover:bg-cream-200 flex items-center justify-center text-slate-600 transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        // ==================== 1. RICH REALISTIC DATA STORE ====================
+        const STAGES_DATA = [
+            {
+                id: 'pre-parenting',
+                order: 1,
+                title: 'Pre-Parenting',
+                subtitle: 'Persiapan Menjadi Orang Tua',
+                ageRange: 'Sebelum Memiliki Anak / Kehamilan',
+                themeColor: 'peach',
+                bgLight: 'bg-peach-50',
+                borderLight: 'border-peach-200',
+                badgeBg: 'bg-peach-100 text-peach-600',
+                shortDesc: 'Membangun fondasi mental, menyelaraskan visi pengasuhan suami-istri, dan memutus rantai trauma masa lalu sebelum buah hati hadir.',
+                fullDesc: 'Menjadi orang tua adalah perjalanan seumur hidup yang dimulai bahkan sebelum garis dua muncul. Pada fase Pre-Parenting, calon ayah dan ibu diajak mengenali luka pengasuhan masa kecil (inner child), menyepakati pembagian peran yang adil, serta mempersiapkan kesehatan mental dan finansial keluarga.',
+                topics: ['Kesiapan mental menjadi orang tua', 'Pembagian peran ayah & ibu', 'Kesehatan hubungan pasangan', 'Memahami pola asuh dari keluarga asal'],
+                illustration: `<svg viewBox="0 0 240 160" class="w-full h-40 object-contain"><rect width="240" height="160" rx="20" fill="#FFF6F2"/><circle cx="120" cy="80" r="55" fill="#FFE8DE"/><circle cx="98" cy="68" r="14" fill="#F47645"/><path d="M76 115 C76 92, 120 92, 120 115" fill="#538368"/><circle cx="142" cy="70" r="13" fill="#4A89B8"/><path d="M122 115 C122 94, 162 94, 162 115" fill="#FF9870"/><path d="M115 48 C115 43, 122 43, 122 48 C122 43, 129 43, 129 48 C129 55, 122 60, 122 60 C122 60, 115 55, 115 48 Z" fill="#F47645"/></svg>`,
+                relatedCourseId: 'crs-6',
+                relatedSimId: 'sim-7',
+                relatedEventId: 'evt-4',
+                relatedCommunityGroup: 'Keluarga Muda & Calon Orang Tua',
+                quiz: {
+                    question: 'Mengapa penting mendiskusikan pola asuh masa kecil pasangan sebelum memiliki anak?',
+                    options: [
+                        'Untuk mencari tahu keluarga siapa yang paling benar',
+                        'Agar sadar terhadap pemicu emosi (trauma) dan menyepakati nilai pengasuhan bersama',
+                        'Supaya tidak perlu membaca buku parenting lagi'
+                    ],
+                    answer: 1,
+                    explanation: 'Kesadaran atas pola asuh asal membantu pasangan tidak mengulang pola negatif secara otomatis saat lelah atau stres.'
+                }
+            },
+            {
+                id: 'infancy',
+                order: 2,
+                title: 'Infancy',
+                subtitle: 'Masa Bayi & Kelekatan Awal',
+                ageRange: '0 – 2 Tahun',
+                themeColor: 'softblue',
+                bgLight: 'bg-softblue-50',
+                borderLight: 'border-softblue-200',
+                badgeBg: 'bg-softblue-100 text-softblue-600',
+                shortDesc: 'Membangun rasa aman (secure attachment), memahami bahasa tangisan bayi, serta memberikan stimulasi sensori dan motorik penuh kehangatan.',
+                fullDesc: 'Seribu hari pertama kehidupan adalah fondasi arsitektur otak manusia. Bayi belum bisa memanipulasi; tangisan adalah satu-satunya bahasa mereka. Pengasuhan responsif dari ayah dan ibu di masa ini membentuk kepercayaan dasar anak terhadap dunia.',
+                topics: ['Bonding ayah, ibu, dan bayi', 'Memahami arti tangisan bayi', 'Stimulasi awal & motorik', 'Rasa aman & pengasuhan responsif'],
+                illustration: `<svg viewBox="0 0 240 160" class="w-full h-40 object-contain"><rect width="240" height="160" rx="20" fill="#F0F6FA"/><circle cx="120" cy="82" r="56" fill="#DCEAF4"/><circle cx="105" cy="64" r="14" fill="#4A89B8"/><path d="M80 120 C80 90, 135 90, 135 120" fill="#74A087"/><ellipse cx="132" cy="95" rx="18" ry="11" fill="#FFD0BD" transform="rotate(-15 132 95)"/><circle cx="143" cy="90" r="8" fill="#FF9870"/><circle cx="165" cy="52" r="6" fill="#FBBF24"/></svg>`,
+                relatedCourseId: 'crs-5',
+                relatedSimId: 'sim-7',
+                relatedEventId: 'evt-3',
+                relatedCommunityGroup: 'Orang Tua Bayi (0-2 Tahun)',
+                quiz: {
+                    question: 'Apa dampak utama dari merespons tangisan bayi dengan hangat dan konsisten?',
+                    options: [
+                        'Membuat bayi menjadi manja dan tidak mandiri',
+                        'Membangun Secure Attachment sehingga otak bayi merasa aman untuk bereksplorasi',
+                        'Bayi akan menangis lebih sering setiap malam'
+                    ],
+                    answer: 1,
+                    explanation: 'Bayi usia 0-2 tahun belum mampu menenangkan diri sendiri. Respons hangat orang tua melatih sistem saraf bayi merasa aman.'
+                }
+            },
+            {
+                id: 'golden-age',
+                order: 3,
+                title: 'Golden Age',
+                subtitle: 'Masa Keemasan & Eksplorasi',
+                ageRange: '3 – 6 Tahun',
+                themeColor: 'sage',
+                bgLight: 'bg-sage-50',
+                borderLight: 'border-sage-200',
+                badgeBg: 'bg-sage-100 text-sage-700',
+                shortDesc: 'Mendampingi ledakan rasa ingin tahu, belajar sambil bermain, regulasi emosi saat tantrum, dan menanamkan disiplin positif tanpa bentakan.',
+                fullDesc: 'Pada usia 3–6 tahun, otak anak menyerap informasi bagai spons, namun bagian otak pengatur logika dan emosi (prefrontal cortex) masih sangat muda. Tantrum bukan berarti anak nakal, melainkan sinyal bahwa emosi mereka sedang meluap dan butuh bantuan ko-regulasi orang tua.',
+                topics: ['Belajar sambil bermain', 'Stimulasi bahasa & kognitif', 'Mengelola emosi & tantrum anak', 'Disiplin positif & kebiasaan baik'],
+                illustration: `<svg viewBox="0 0 240 160" class="w-full h-40 object-contain"><rect width="240" height="160" rx="20" fill="#F4F7F5"/><circle cx="120" cy="80" r="55" fill="#E3ECE6"/><rect x="85" y="95" width="22" height="22" rx="4" fill="#FBBF24"/><rect x="112" y="88" width="22" height="29" rx="4" fill="#FF9870"/><polygon points="148,85 136,117 160,117" fill="#4A89B8"/><circle cx="102" cy="62" r="12" fill="#538368"/><circle cx="138" cy="66" r="10" fill="#F47645"/></svg>`,
+                relatedCourseId: 'crs-1',
+                relatedSimId: 'sim-1',
+                relatedEventId: 'evt-1',
+                relatedCommunityGroup: 'Orang Tua Anak Usia Dini (Golden Age)',
+                quiz: {
+                    question: 'Saat anak usia 4 tahun tantrum hebat di ruang tamu karena mainannya rusak, langkah pertama disiplin positif adalah...',
+                    options: [
+                        'Memarahinya agar langsung diam dan belajar kuat',
+                        'Validasi emosinya terlebih dahulu ("Kamu sedih ya mainannya patah"), lalu bantu tenangkan',
+                        'Langsung membelikan mainan baru agar tidak menangis'
+                    ],
+                    answer: 1,
+                    explanation: 'Connect before redirect: anak hanya bisa menerima nasihat setelah emosinya divalidasi dan sistem sarafnya kembali tenang.'
+                }
+            },
+            {
+                id: 'childhood',
+                order: 4,
+                title: 'Childhood',
+                subtitle: 'Usia Sekolah & Kemandirian',
+                ageRange: '7 – 12 Tahun',
+                themeColor: 'mustard',
+                bgLight: 'bg-cream-100',
+                borderLight: 'border-cream-300',
+                badgeBg: 'bg-mustard-100 text-mustard-600',
+                shortDesc: 'Menumbuhkan kepercayaan diri, kebiasaan belajar mandiri, literasi digital awal, serta menjadi tempat aman bercerita tentang teman sekolah.',
+                fullDesc: 'Dunia anak usia sekolah meluas ke lingkungan teman sebaya dan guru. Mereka mulai membandingkan diri dengan orang lain. Peran orang tua bergeser menjadi pelatih (coach) yang mendukung rasa percaya diri, tanggung jawab, dan komunikasi terbuka dua arah.',
+                topics: ['Pendampingan belajar tanpa tekanan', 'Membangun kepercayaan diri', 'Kemandirian & tanggung jawab', 'Menghadapi dinamika pertemanan'],
+                illustration: `<svg viewBox="0 0 240 160" class="w-full h-40 object-contain"><rect width="240" height="160" rx="20" fill="#FAF5EB"/><circle cx="120" cy="80" r="55" fill="#FEF3C7"/><rect x="85" y="92" width="70" height="28" rx="6" fill="#538368"/><path d="M92 92 L120 82 L148 92" fill="#FFFFFF"/><circle cx="102" cy="64" r="12" fill="#4A89B8"/><circle cx="138" cy="64" r="12" fill="#FF9870"/></svg>`,
+                relatedCourseId: 'crs-2',
+                relatedSimId: 'sim-3',
+                relatedEventId: 'evt-2',
+                relatedCommunityGroup: 'Orang Tua Anak Usia Sekolah (7-12 Tahun)',
+                quiz: {
+                    question: 'Bagaimana cara menumbuhkan Growth Mindset saat anak mendapat nilai ujian kurang memuaskan?',
+                    options: [
+                        'Membandingkannya dengan kakak atau teman sekelasnya',
+                        'Memuji proses usahanya dan berdiskusi strategi belajar apa yang bisa diperbaiki',
+                        'Mengambil semua waktu bermainnya selama sebulan penuh'
+                    ],
+                    answer: 1,
+                    explanation: 'Fokus pada proses dan strategi membantu anak melihat kegagalan sebagai bagian dari belajar, bukan label bahwa dirinya tidak pintar.'
+                }
+            },
+            {
+                id: 'adolescence',
+                order: 5,
+                title: 'Adolescence',
+                subtitle: 'Masa Remaja & Pencarian Jati Diri',
+                ageRange: '13 – 18 Tahun',
+                themeColor: 'peach',
+                bgLight: 'bg-peach-50',
+                borderLight: 'border-peach-200',
+                badgeBg: 'bg-peach-100 text-peach-600',
+                shortDesc: 'Menjadi sahabat diskusi remaja tanpa menghakimi, memahami gejolak hormon dan emosi, kesehatan mental, serta kesepakatan digital parenting.',
+                fullDesc: 'Remaja sedang membangun identitas diri dan kebutuhan otonomi. Jika orang tua terus menggunakan gaya komando seperti saat mereka balita, remaja akan menarik diri atau memberontak. Kunci utama fase ini adalah mendengar lebih banyak daripada menceramahi.',
+                topics: ['Komunikasi terbuka tanpa menghakimi', 'Gejolak emosi & kemandirian remaja', 'Pergaulan & kesehatan mental', 'Digital parenting & batasan gawai'],
+                illustration: `<svg viewBox="0 0 240 160" class="w-full h-40 object-contain"><rect width="240" height="160" rx="20" fill="#FFF6F2"/><circle cx="120" cy="80" r="55" fill="#FFE8DE"/><circle cx="95" cy="65" r="13" fill="#538368"/><circle cx="145" cy="62" r="13" fill="#4A89B8"/><rect x="108" y="42" width="24" height="14" rx="7" fill="#FBBF24"/><path d="M75 118 C75 92, 115 92, 115 118" fill="#74A087"/><path d="M125 118 C125 92, 165 92, 165 118" fill="#FF9870"/></svg>`,
+                relatedCourseId: 'crs-4',
+                relatedSimId: 'sim-5',
+                relatedEventId: 'evt-5',
+                relatedCommunityGroup: 'Orang Tua Remaja (13-18 Tahun)',
+                quiz: {
+                    question: 'Saat remaja bercerita tentang masalah pergaulannya, respons apa yang membuatnya tetap terbuka di masa depan?',
+                    options: [
+                        'Langsung memotong pembicaraan dengan ceramah panjang',
+                        'Mendengarkan penuh empati dan bertanya: "Kamu butuh didengarkan saja atau mau cari solusi bareng?"',
+                        'Menyita ponselnya tanpa diskusi'
+                    ],
+                    answer: 1,
+                    explanation: 'Memberi ruang aman untuk didengar membuat remaja menjadikan orang tua sebagai rujukan utama saat menghadapi masalah serius.'
+                }
+            },
+            {
+                id: 'emerging-adulthood',
+                order: 6,
+                title: 'Emerging Adulthood',
+                subtitle: 'Menuju Dewasa Mandiri',
+                ageRange: '19 – 24 Tahun',
+                themeColor: 'softblue',
+                bgLight: 'bg-softblue-50',
+                borderLight: 'border-softblue-200',
+                badgeBg: 'bg-softblue-100 text-softblue-600',
+                shortDesc: 'Bertransformasi dari pengasuh menjadi mentor kehidupan yang setara, mendukung pilihan karier, serta menjaga batasan sehat tanpa over-controlling.',
+                fullDesc: 'Anak dewasa muda sedang menapaki dunia perkuliahan, karier pertama, dan relasi dewasa. Cinta orang tua di fase ini diwujudkan melalui kepercayaan, doa, dan kehadiran sebagai tempat pulang yang hangat tanpa mendikte keputusan hidup mereka.',
+                topics: ['Mendukung kemandirian finansial & karier', 'Relasi orang tua-anak yang setara', 'Batasan sehat tanpa over-controlling', 'Menjadi mentor & tempat pulang'],
+                illustration: `<svg viewBox="0 0 240 160" class="w-full h-40 object-contain"><rect width="240" height="160" rx="20" fill="#F0F6FA"/><circle cx="120" cy="80" r="55" fill="#DCEAF4"/><circle cx="96" cy="64" r="13" fill="#386D96"/><circle cx="144" cy="64" r="13" fill="#538368"/><path d="M76 118 C76 92, 116 92, 116 118" fill="#4A89B8"/><path d="M124 118 C124 92, 164 92, 164 118" fill="#74A087"/><path d="M112 75 L128 75" stroke="#F47645" stroke-width="4" stroke-linecap="round"/></svg>`,
+                relatedCourseId: 'crs-2',
+                relatedSimId: 'sim-6',
+                relatedEventId: 'evt-6',
+                relatedCommunityGroup: 'Orang Tua Dewasa Muda & Konsultasi',
+                quiz: {
+                    question: 'Apa bentuk dukungan terbaik orang tua ketika anak usia 21 tahun bimbang memilih jalur karier?',
+                    options: [
+                        'Memaksanya mengikuti pilihan karier orang tua demi gengsi keluarga',
+                        'Berdiskusi mengenai pro-kontra pilihan serta menyerahkan keputusan akhir padanya',
+                        'Mengatakan bahwa pilihannya pasti akan gagal'
+                    ],
+                    answer: 1,
+                    explanation: 'Memberi otonomi keputusan melatih rasa tanggung jawab dewasa sambil tetap merasakan dukungan emosional orang tua.'
+                }
+            }
+        ];
+
+        const COURSES_DATA = [
+            {
+                id: 'crs-1',
+                title: 'Seni Menghadapi Tantrum & Disiplin Positif Tanpa Membentak',
+                category: 'Positive Parenting',
+                stage: 'Golden Age (3–6 Thn)',
+                instructor: 'Dr. Nadya Rahmawati, M.Psi., Psikolog',
+                duration: '45 Menit • 5 Modul Video',
+                rating: 4.9,
+                students: 1840,
+                completed: true,
+                bookmarked: true,
+                thumbColor: 'from-sage-400 to-sage-600',
+                summary: 'Pelajari cara kerja otak anak saat emosi meledak, teknik menenangkan diri orang tua (pause button), dan langkah konkret menetapkan batasan dengan lembut namun tegas.',
+                lessons: [
+                    'Memahami Otak Emosi vs Otak Logika Anak',
+                    'Mengapa Bentakan Membuat Anak Berhenti Berpikir?',
+                    'Teknik Validasi Emosi dalam 30 Detik',
+                    'Membuat Kesepakatan & Konsekuensi Logis',
+                    'Kuis Refleksi & Studi Kasus Harian'
+                ]
+            },
+            {
+                id: 'crs-2',
+                title: 'Komunikasi Empatik: Membangun Jembatan Hati dengan Anak',
+                category: 'Komunikasi Orang Tua dan Anak',
+                stage: 'Semua Usia',
+                instructor: 'Budi Santoso, M.Ed.',
+                duration: '60 Menit • 6 Modul Video',
+                rating: 4.8,
+                students: 1420,
+                completed: false,
+                bookmarked: true,
+                thumbColor: 'from-softblue-500 to-softblue-600',
+                summary: 'Mengubah kalimat perintah dan kritik menjadi dialog yang mengundang kerja sama anak dari usia sekolah hingga remaja.',
+                lessons: [
+                    'Active Listening: Mendengar Tanpa Menyela',
+                    'Mengganti "Kamu Selalu..." dengan Pesan "Aku"',
+                    'Pertanyaan Terbuka agar Anak Mau Bercerita',
+                    'Menyelesaikan Konflik Tanpa Menang-Kalah'
+                ]
+            },
+            {
+                id: 'crs-3',
+                title: 'Memutus Rantai Luka Pengasuhan Antargenerasi',
+                category: 'Trauma dan Pola Asuh Antargenerasi',
+                stage: 'Pre-Parenting & Semua Usia',
+                instructor: 'Dr. Nadya Rahmawati, M.Psi., Psikolog',
+                duration: '50 Menit • 4 Modul Video',
+                rating: 5.0,
+                students: 2310,
+                completed: false,
+                bookmarked: false,
+                thumbColor: 'from-peach-400 to-peach-500',
+                summary: 'Mengenali pola asuh yang kita terima di masa kecil, berdamai dengan pemicu emosi, dan membangun budaya keluarga baru yang lebih sehat.',
+                lessons: [
+                    'Mengenali Suara Pengasuhan Masa Lalu',
+                    'Memahami Trigger: Mengapa Kita Mudah Meledak?',
+                    'Self-Compassion untuk Orang Tua yang Merasa Bersalah',
+                    'Menulis Ulang Visi Pengasuhan Keluarga'
+                ]
+            },
+            {
+                id: 'crs-4',
+                title: 'Digital Parenting & Kesehatan Mental Remaja di Era AI',
+                category: 'Digital Parenting',
+                stage: 'Adolescence (13–18 Thn)',
+                instructor: 'dr. Reza Pratama, Sp.KJ',
+                duration: '55 Menit • 5 Modul Video',
+                rating: 4.9,
+                students: 1190,
+                completed: false,
+                bookmarked: false,
+                thumbColor: 'from-sage-500 to-softblue-600',
+                summary: 'Panduan praktis mendampingi remaja menggunakan media sosial, mengenali tanda stres atau kecemasan dini, dan menyusun Family Media Plan.',
+                lessons: [
+                    'Memahami Dunia Digital & Algoritma Remaja',
+                    'Tanda-Tanda Kecemasan & Burnout pada Remaja',
+                    'Menyusun Kesepakatan Screen Time Tanpa Perang Dingin',
+                    'Menjadi Tempat Aman Saat Anak Melakukan Kesalahan Online'
+                ]
+            },
+            {
+                id: 'crs-5',
+                title: 'Ayah Hadir, Anak Tangguh: Panduan Praktis Fatherhood',
+                category: 'Fatherhood',
+                stage: 'Infancy & Golden Age',
+                instructor: 'Dimas Setiawan, S.Psi (Founder AyahBercerita)',
+                duration: '40 Menit • 4 Modul Video',
+                rating: 4.9,
+                students: 1650,
+                completed: false,
+                bookmarked: true,
+                thumbColor: 'from-mustard-500 to-peach-500',
+                summary: 'Peran ayah bukan sekadar pencari nafkah atau "pengganti sementara" ibu. Temukan aktivitas bonding 15 menit sehari yang berdampak seumur hidup.',
+                lessons: [
+                    'Dampak Psikologis Kehadiran Ayah bagi Anak Laki-laki & Perempuan',
+                    'Rough-and-Tumble Play: Bermain Fisik yang Melatih Regulasi Emosi',
+                    'Co-Parenting: Menjadi Tim Solid Bersama Pasangan',
+                    'Ritual Sebelum Tidur Khusus Ayah & Anak'
+                ]
+            },
+            {
+                id: 'crs-6',
+                title: 'Co-Parenting Harmonis: Menyatukan Visi Ayah & Ibu',
+                category: 'Co-Parenting',
+                stage: 'Pre-Parenting & Semua Usia',
+                instructor: 'Sarah Wijaya, M.Psi., Konselor Keluarga',
+                duration: '45 Menit • 4 Modul Video',
+                rating: 4.8,
+                students: 980,
+                completed: false,
+                bookmarked: false,
+                thumbColor: 'from-peach-400 to-sage-500',
+                summary: 'Cara berdiskusi ketika ayah dan ibu berbeda pendapat soal aturan anak, tanpa saling menyalahkan di depan buah hati.',
+                lessons: [
+                    'Mengapa Perbedaan Gaya Asuh Suami-Istri Itu Wajar?',
+                    'Aturan Emas: Tidak Berdebat Soal Aturan di Depan Anak',
+                    'Membagi Beban Mental (Mental Load) Rumah Tangga',
+                    'Evaluasi Mingguan Pasangan Selama 15 Menit'
+                ]
+            }
+        ];
+
+        const SIMULATOR_CASES = [
+            {
+                id: 'sim-1',
+                title: 'Anak Tantrum Hebat di Minimarket',
+                ageTag: 'Golden Age (3–6 Thn)',
+                scenario: 'Anak Anda (4 tahun) menangis keras sambil berguling di lantai minimarket karena permintaannya membeli permen ditolak. Beberapa pengunjung mulai menoleh memperhatikan Anda.',
+                options: [
+                    {
+                        text: 'A. Membentak dengan suara keras: "Diam sekarang atau Mama tinggal di sini sendirian!"',
+                        score: 'Kurang Tepat',
+                        isBest: false,
+                        feedback: 'Ancaman ditinggalkan memicu rasa takut mendalam (abandonment fear) dan membuat otak anak makin panik, meski mungkin tampak diam sesaat.'
+                    },
+                    {
+                        text: 'B. Langsung membelikan permen tersebut supaya cepat diam dan tidak malu dilihat orang.',
+                        score: 'Kurang Tepat',
+                        isBest: false,
+                        feedback: 'Menyerah pada tuntutan saat tantrum mengajarkan anak bahwa menangis keras adalah cara efektif untuk mengubah aturan orang tua.'
+                    },
+                    {
+                        text: 'C. Membawa anak ke sudut tenang/mobil, sejajarkan tubuh, peluk atau temani hingga napasnya mereda, lalu validasi perasaannya sambil tetap pada batasan.',
+                        score: 'Respons Paling Sehat',
+                        isBest: true,
+                        feedback: 'Luar biasa! Anda memisahkan anak dari keramaian tanpa mempermalukannya, memvalidasi rasa kecewanya ("Kamu kecewa banget ya nggak jadi beli permen"), namun tetap konsisten dengan aturan.'
+                    }
+                ],
+                expertInsight: 'Dr. Nadya Rahmawati, M.Psi.: "Saat tantrum, anak tidak sedang mempermalukan orang tua. Ia sedang kewalahan oleh emosinya sendiri. Fokuslah pada keselamatan anak, bukan pandangan orang sekitar."'
+            },
+            {
+                id: 'sim-2',
+                title: 'Anak Susah Makan & Menutup Mulut (GTM)',
+                ageTag: 'Infancy / Toddler (1–4 Thn)',
+                scenario: 'Waktu makan sudah berjalan 30 menit, namun anak baru menyuap dua sendok dan terus menggelengkan kepala sambil mendorong mangkuk.',
+                options: [
+                    {
+                        text: 'A. Memaksa menyuapi sambil menakut-nakuti atau menyalakan gadget agar mulutnya terbuka.',
+                        score: 'Kurang Tepat',
+                        isBest: false,
+                        feedback: 'Memaksa makan menciptakan trauma/asosiasi negatif pada waktu makan, sedangkan distraksi gadget membuat anak tidak mengenali sinyal lapar-kenyang tubuhnya.'
+                    },
+                    {
+                        text: 'B. Menghormati sinyal kenyangnya, akhiri sesi makan dengan tenang tanpa marah setelah 30 menit, dan tawarkan kembali di jadwal makan berikutnya.',
+                        score: 'Respons Paling Sehat',
+                        isBest: true,
+                        feedback: 'Tepat sekali! Prinsip Division of Responsibility: orang tua bertugas menyediakan makanan bergizi di jadwal teratur, sementara anak memutuskan seberapa banyak ia makan.'
+                    },
+                    {
+                        text: 'C. Memarahi anak: "Capek-capek dimasakin malah dibuang, anak nggak bersyukur!"',
+                        score: 'Kurang Tepat',
+                        isBest: false,
+                        feedback: 'Anak usia dini belum memahami konsep pengorbanan memasak. Rasa bersalah justru menurunkan nafsu makannya.'
+                    }
+                ],
+                expertInsight: 'dr. Rina Kusuma, Sp.A: "Penurunan nafsu makan sementara sangat wajar pada fase pertumbuhan lambat. Suasana makan yang ceria jauh lebih efektif daripada paksaan."'
+            },
+            {
+                id: 'sim-3',
+                title: 'Anak Menolak Mengerjakan PR Sekolah',
+                ageTag: 'Childhood (7–12 Thn)',
+                scenario: 'Anak kelas 3 SD menunda mengerjakan PR hingga pukul 8 malam dan berkata, "Aku malas, soalnya susah banget!"',
+                options: [
+                    {
+                        text: 'A. Mengerjakan PR tersebut untuknya agar ia cepat tidur dan nilainya bagus.',
+                        score: 'Kurang Tepat',
+                        isBest: false,
+                        feedback: 'Mengambil alih tugas anak mengirim pesan bahwa orang tua tidak percaya pada kemampuannya menyelesaikan masalah.'
+                    },
+                    {
+                        text: 'B. Mengakui kesulitannya, lalu memecah tugas menjadi bagian kecil ("Kita kerjakan 2 nomor dulu bareng-bareng, setelah itu istirahat 5 menit").',
+                        score: 'Respons Paling Sehat',
+                        isBest: true,
+                        feedback: 'Sangat baik! Kata "malas" pada anak sering kali menutupi rasa takut gagal atau kewalahan. Scaffolding (pendampingan bertahap) membangun rasa mampu.'
+                    },
+                    {
+                        text: 'C. Memarahinya karena menunda waktu dan menyuruhnya begadang sampai selesai sendiri.',
+                        score: 'Kurang Tepat',
+                        isBest: false,
+                        feedback: 'Tekanan saat otak sudah lelah di malam hari membuat anak semakin membenci proses belajar.'
+                    }
+                ],
+                expertInsight: 'Budi Santoso, M.Ed.: "Anak yang tampak malas sering kali sebenarnya sedang merasa tidak percaya diri menghadapi materi yang sulit."'
+            },
+            {
+                id: 'sim-4',
+                title: 'Anak Berbohong Memecahkan Gelas',
+                ageTag: 'Golden Age & Childhood',
+                scenario: 'Anda menemukan pecahan gelas di dapur. Ketika bertanya siapa yang memecahkannya, anak menjawab dengan wajah tegang, "Bukan aku, tadi jatuh sendiri."',
+                options: [
+                    {
+                        text: 'A. Menghukumnya lebih berat karena sudah memecahkan gelas ditambah berbohong.',
+                        score: 'Kurang Tepat',
+                        isBest: false,
+                        feedback: 'Hukuman keras membuat anak belajar berbohong lebih rapi di masa depan demi menghindari kemarahan orang tua.'
+                    },
+                    {
+                        text: 'B. Fokus pada keamanan dulu ("Tidak apa-apa, gelas bisa pecah. Yuk kita bersihkan bareng, lain kali kalau pecah langsung bilang ya supaya nggak kena kakimu").',
+                        score: 'Respons Paling Sehat',
+                        isBest: true,
+                        feedback: 'Hebat! Anak berbohong karena takut dimarahi. Ketika respons pertama orang tua aman dan fokus pada solusi, keberanian untuk jujur akan tumbuh.'
+                    },
+                    {
+                        text: 'C. Meneriakinya pembohong di depan anggota keluarga lain.',
+                        score: 'Kurang Tepat',
+                        isBest: false,
+                        feedback: 'Memberi label negatif ("pembohong") merusak harga diri anak dan membuatnya menginternalisasi label tersebut.'
+                    }
+                ],
+                expertInsight: 'Dr. Nadya Rahmawati, M.Psi.: "Kejujuran anak berbanding lurus dengan rasa aman emosional yang diciptakan orang tua di rumah."'
+            },
+            {
+                id: 'sim-5',
+                title: 'Remaja Membangkang Saat Diminta Berhenti Main Game',
+                ageTag: 'Adolescence (13–18 Thn)',
+                scenario: 'Anak remaja Anda (15 tahun) menjawab dengan nada tinggi, "Sebentar napa sih! Dari tadi ngatur mulu!" saat Anda memintanya mematikan komputer.',
+                options: [
+                    {
+                        text: 'A. Langsung mencabut kabel listrik atau menyita perangkatnya detik itu juga.',
+                        score: 'Kurang Tepat',
+                        isBest: false,
+                        feedback: 'Tindakan impulsif memicu perang kekuasaan (power struggle) dan merusak rasa saling percaya dengan remaja.'
+                    },
+                    {
+                        text: 'B. Tetap tenang, beri transisi waktu ("Oke, selesaikan 1 ronde ini dalam 10 menit, setelah itu kita makan malam bareng ya"), dan bahas aturan saat suasana dingin.',
+                        score: 'Respons Paling Sehat',
+                        isBest: true,
+                        feedback: 'Sangat bijak! Remaja membutuhkan transisi dan rasa dihargai otonominya. Anda tetap memegang kendali tanpa terpancing nada tingginya.'
+                    },
+                    {
+                        text: 'C. Membalas dengan nada lebih tinggi tentang betapa tidak sopannya dia.',
+                        score: 'Kurang Tepat',
+                        isBest: false,
+                        feedback: 'Membalas emosi remaja dengan emosi orang tua hanya memperbesar api konflik.'
+                    }
+                ],
+                expertInsight: 'dr. Reza Pratama, Sp.KJ: "Jangan bernegosiasi di puncak emosi. Jadilah jangkar yang tenang di tengah badai hormon remaja."'
+            },
+            {
+                id: 'sim-6',
+                title: 'Remaja Menarik Diri & Mengunci Kamar',
+                ageTag: 'Adolescence (13–18 Thn)',
+                scenario: 'Beberapa hari terakhir anak remaja Anda tampak murung, lebih banyak diam di kamar, dan hanya menjawab "biasa aja" saat ditanya.',
+                options: [
+                    {
+                        text: 'A. Mendobrak atau memaksanya keluar kamar dan menginterogasinya terus-menerus.',
+                        score: 'Kurang Tepat',
+                        isBest: false,
+                        feedback: 'Interogasi membuat remaja merasa privasinya dilanggar dan semakin menutup diri.'
+                    },
+                    {
+                        text: 'B. Mengantarkan camilan kesukaannya, mengetuk pelan, dan berkata: "Ibu taruh teh hangat di meja ya. Kalau kamu butuh teman cerita kapan pun, Ibu siap dengerin tanpa menghakimi."',
+                        score: 'Respons Paling Sehat',
+                        isBest: true,
+                        feedback: 'Sangat hangat! Kehadiran tanpa tekanan memberi sinyal cinta tanpa syarat dan membuka pintu komunikasi saat ia siap.'
+                    },
+                    {
+                        text: 'C. Mengabaikannya karena menganggap semua remaja memang lebay.',
+                        score: 'Kurang Tepat',
+                        isBest: false,
+                        feedback: 'Meremehkan perubahan suasana hati remaja berisiko membuat orang tua melewatkan tanda gangguan kesehatan mental.'
+                    }
+                ],
+                expertInsight: 'Sarah Wijaya, M.Psi.: "Terkadang remaja tidak butuh solusi instan, ia hanya perlu tahu bahwa pintu hati orang tuanya selalu terbuka."'
+            },
+            {
+                id: 'sim-7',
+                title: 'Orang Tua Mudah Marah Karena Lelah & Stres Kerja',
+                ageTag: 'Semua Usia (Parent Regulation)',
+                scenario: 'Anda baru pulang kerja dalam kondisi sangat lelah, rumah berantakan, dan anak menumpahkan air minum di karpet. Anda merasa emosi sudah di ubun-ubun.',
+                options: [
+                    {
+                        text: 'A. Meluapkan amarah karena merasa tidak ada yang mengerti capeknya Anda.',
+                        score: 'Kurang Tepat',
+                        isBest: false,
+                        feedback: 'Anak tidak bertanggung jawab atas kelelahan orang dewasa. Meluapkan amarah hanya meninggalkan penyesalan mendalam.'
+                    },
+                    {
+                        text: 'B. Mengambil "Parent Time-Out" 2 menit: tarik napas dalam, minum air, katakan "Mama/Papa lagi capek banget dan butuh 2 menit menenangkan diri sebelum kita bereskan ini."',
+                        score: 'Respons Paling Sehat',
+                        isBest: true,
+                        feedback: 'Luar biasa! Anda memberi contoh langsung (role modeling) tentang cara mengelola emosi secara sehat saat sedang stres.'
+                    },
+                    {
+                        text: 'C. Memendam amarah sambil membanting barang di dapur dengan wajah cemberut.',
+                        score: 'Kurang Tepat',
+                        isBest: false,
+                        feedback: 'Agresi pasif menciptakan atmosfer mencekam di rumah dan membuat anak merasa bersalah tanpa tahu cara memperbaikinya.'
+                    }
+                ],
+                expertInsight: 'Dr. Nadya Rahmawati, M.Psi.: "Mengakui bahwa kita sedang lelah dan butuh jeda adalah bentuk kecerdasan emosional terbaik yang bisa ditiru anak."'
+            }
+        ];
+
+        const COMMUNITY_POSTS = [
+            {
+                id: 'post-1',
+                group: 'Orang Tua Anak Usia Dini (Golden Age)',
+                author: 'Bunda Maya (Ibu dari Arka, 4 thn)',
+                avatarBg: 'bg-peach-400',
+                time: '2 jam lalu',
+                title: 'Berhasil melewati tantrum pagi hari tanpa teriak untuk pertama kalinya!',
+                content: 'Dulu setiap Arka nangis karena baju pilihannya dicuci, aku langsung ikutan panik dan teriak. Tadi pagi aku coba tarik napas 5 detik, peluk dia, dan bilang "Kamu sedih ya baju dinosaurusnya masih basah?". Ajaib banget, dalam 3 menit tangisnya reda dan mau pilih baju lain. Terima kasih modul Disiplin Positif!',
+                likes: 42,
+                liked: false,
+                expertReply: {
+                    expertName: 'Dr. Nadya Rahmawati, M.Psi.',
+                    text: 'Apresiasi besar untuk Bunda Maya! Kemampuan Bunda menjeda reaksi (pause) adalah kunci ko-regulasi. Terus rayakan langkah kecil ini ya Bunda.'
+                },
+                replies: [
+                    { user: 'Ayah Dimas', text: 'Keren Bun! Aku juga lagi belajar teknik validasi emosi ini di rumah.' }
+                ]
+            },
+            {
+                id: 'post-2',
+                group: 'Ayah Aktif (Fatherhood)',
+                author: 'Ayah Rendy (Ayah dari Kira, 2 thn)',
+                avatarBg: 'bg-softblue-500',
+                time: '5 jam lalu',
+                title: 'Ide aktivitas bonding 20 menit sepulang kerja untuk ayah yang sibuk?',
+                content: 'Halo para Ayah, jam pulang kerjaku sering mepet jam tidur anak. Ada saran aktivitas bonding singkat yang bikin anak tetap ngerasa deket sama ayahnya?',
+                likes: 31,
+                liked: false,
+                expertReply: null,
+                replies: [
+                    { user: 'Ayah Fajar', text: 'Kalau saya biasanya pegang bagian "ritual sebelum tidur": sikat gigi bareng sambil lomba bikin muka lucu, terus bacain 1 buku cerita pendek. Anak nungguin banget momen itu!' },
+                    { user: 'Bunda Rina', text: 'Setuju banget sama Ayah Fajar, kualitas kehadiran penuh 15 menit tanpa HP jauh lebih bermakna.' }
+                ]
+            },
+            {
+                id: 'post-3',
+                group: 'Orang Tua Remaja (13-18 Tahun)',
+                author: 'Bunda Sari (Ibu dari Naufal, 15 thn)',
+                avatarBg: 'bg-sage-500',
+                time: '1 hari lalu',
+                title: 'Anak SMA mulai lebih suka curhat ke teman daripada ke orang tua, wajar nggak ya?',
+                content: 'Kadang sedih rasanya dulu waktu SD apa-apa cerita ke mama, sekarang masuk SMA jawabannya singkat-singkat. Gimana cara menjaga kedekatan tanpa terkesan kepo?',
+                likes: 56,
+                liked: true,
+                expertReply: {
+                    expertName: 'dr. Reza Pratama, Sp.KJ',
+                    text: 'Sangat wajar secara perkembangan psikologis, Bunda. Remaja sedang berlatih otonomi. Coba ajak ngobrol santai saat sedang di mobil atau makan camilan berdua tanpa tatapan menginterogasi.'
+                },
+                replies: []
+            }
+        ];
+
+        const EVENTS_DATA = [
+            {
+                id: 'evt-1',
+                title: 'Workshop: Positive Parenting for Early Childhood',
+                category: 'Workshop Positive Parenting',
+                city: 'Jakarta Selatan',
+                stageTag: 'Golden Age (3–6 Thn)',
+                organizer: 'ParentGrow Academy x Klinik Tumbuh Kembang Ceria',
+                location: 'Aula Taman Baca Kemang, Jakarta Selatan',
+                date: 'Sabtu, 19 Desember 2026',
+                time: '09.00 – 12.00 WIB',
+                quota: 40,
+                registeredCount: 32,
+                speaker: 'Dr. Nadya Rahmawati, M.Psi., Psikolog',
+                popular: true,
+                registered: false,
+                description: 'Workshop interaktif lengkap dengan roleplay cara menghadapi tantrum, menyusun rutinitas harian anak usia dini, dan sesi tanya jawab kasus pribadi orang tua.'
+            },
+            {
+                id: 'evt-2',
+                title: 'Kelas Ayah: Fatherhood & Rough-and-Tumble Play',
+                category: 'Kelas Ayah',
+                city: 'Bandung',
+                stageTag: 'Semua Usia',
+                organizer: 'Komunitas AyahBercerita Bandung',
+                location: 'Bumi Sangkuriang Creative Space, Bandung',
+                date: 'Minggu, 20 Desember 2026',
+                time: '08.30 – 11.30 WIB',
+                quota: 35,
+                registeredCount: 28,
+                speaker: 'Dimas Setiawan, S.Psi',
+                popular: true,
+                registered: false,
+                description: 'Sesi khusus untuk para ayah dan anak! Belajar bagaimana permainan fisik yang aman melatih keberanian, kontrol diri, dan kelekatan emosional anak.'
+            },
+            {
+                id: 'evt-3',
+                title: 'Family Bonding Class: Sensory Play & Baby Massage',
+                category: 'Family Bonding Class',
+                city: 'Surabaya',
+                stageTag: 'Infancy (0–2 Thn)',
+                organizer: 'ParentGrow Surabaya Hub',
+                location: 'The Pavilion Dharmahusada, Surabaya',
+                date: 'Sabtu, 26 Desember 2026',
+                time: '10.00 – 12.00 WIB',
+                quota: 25,
+                registeredCount: 19,
+                speaker: 'dr. Rina Kusuma, Sp.A & Bidan Lilis',
+                popular: false,
+                registered: false,
+                description: 'Praktik langsung pijat bayi untuk meningkatkan kualitas tidur dan bonding antara ayah, ibu, dan si kecil.'
+            },
+            {
+                id: 'evt-4',
+                title: 'Seminar Pranikah & Calon Orang Tua: Memutus Luka Pengasuhan',
+                category: 'Seminar Parenting',
+                city: 'Yogyakarta',
+                stageTag: 'Pre-Parenting',
+                organizer: 'Pusat Studi Keluarga Harmonis Yogya',
+                location: 'Auditorium Grha Sabha Pramana Lt. 2, Yogyakarta',
+                date: 'Minggu, 10 Januari 2027',
+                time: '13.00 – 16.00 WIB',
+                quota: 80,
+                registeredCount: 64,
+                speaker: 'Sarah Wijaya, M.Psi., Konselor Keluarga',
+                popular: true,
+                registered: false,
+                description: 'Persiapan mental bagi pasangan muda sebelum memiliki anak. Membahas pembagian peran rumah tangga, keuangan keluarga, dan penyelarasan visi pengasuhan.'
+            },
+            {
+                id: 'evt-5',
+                title: 'Diskusi Remaja & Orang Tua: Bicara Hati ke Hati di Era Digital',
+                category: 'Diskusi Remaja',
+                city: 'Jakarta Selatan',
+                stageTag: 'Adolescence (13–18 Thn)',
+                organizer: 'ParentGrow Youth & Family',
+                location: 'Perpustakaan Jakarta TIM, Cikini',
+                date: 'Sabtu, 16 Januari 2027',
+                time: '14.00 – 16.30 WIB',
+                quota: 50,
+                registeredCount: 37,
+                speaker: 'dr. Reza Pratama, Sp.KJ',
+                popular: false,
+                registered: false,
+                description: 'Forum dialog hangat yang boleh dihadiri orang tua bersama anak remajanya untuk memahami kesehatan mental dan batasan digital yang sehat.'
+            },
+            {
+                id: 'evt-6',
+                title: 'Sesi Konsultasi & Melepas Anak Menuju Dewasa Mandiri',
+                category: 'Konsultasi Bersama Ahli',
+                city: 'Bandung',
+                stageTag: 'Emerging Adulthood (19–24 Thn)',
+                organizer: 'ParentGrow Academy',
+                location: 'Roemah Kopi & Edukasi Dago, Bandung',
+                date: 'Minggu, 24 Januari 2027',
+                time: '09.30 – 12.00 WIB',
+                quota: 30,
+                registeredCount: 15,
+                speaker: 'Dr. Nadya Rahmawati, M.Psi. & Budi Santoso, M.Ed.',
+                popular: false,
+                registered: false,
+                description: 'Diskusi kelompok kecil bagi orang tua mahasiswa dan dewasa muda tentang transisi menjadi mentor kehidupan tanpa bersikap over-controlling.'
+            }
+        ];
+
+        const EXPERTS_DATA = [
+            {
+                id: 'exp-1',
+                name: 'Dr. Nadya Rahmawati, M.Psi., Psikolog',
+                role: 'Psikolog Klinis Anak & Keluarga',
+                experience: '14 Tahun Pengalaman',
+                avatarColor: 'bg-sage-500',
+                initials: 'NR',
+                topics: ['Positive Parenting', 'Regulasi Emosi Anak', 'Trauma Antargenerasi'],
+                bio: 'Berfokus pada pendampingan keluarga muda dalam membangun kelekatan aman (secure attachment) dan penyembuhan luka pengasuhan masa lalu.',
+                coursesCount: 4,
+                eventsCount: 12
+            },
+            {
+                id: 'exp-2',
+                name: 'dr. Rina Kusuma, Sp.A',
+                role: 'Dokter Spesialis Anak & Konselor Laktasi',
+                experience: '11 Tahun Pengalaman',
+                avatarColor: 'bg-softblue-500',
+                initials: 'RK',
+                topics: ['Tumbuh Kembang 0-2 Tahun', 'Nutrisi & GTM', 'Stimulasi Awal'],
+                bio: 'Aktif mengedukasi orang tua mengenai pemantauan milestone 1000 hari pertama kehidupan dan kesehatan fisik-mental bayi.',
+                coursesCount: 3,
+                eventsCount: 9
+            },
+            {
+                id: 'exp-3',
+                name: 'dr. Reza Pratama, Sp.KJ',
+                role: 'Psikiater Anak & Remaja',
+                experience: '12 Tahun Pengalaman',
+                avatarColor: 'bg-peach-500',
+                initials: 'RP',
+                topics: ['Kesehatan Mental Remaja', 'Digital Parenting', 'Kecemasan & Stres'],
+                bio: 'Mendampingi orang tua dan remaja menjembatani kesenjangan komunikasi generasi di tengah tantangan era digital.',
+                coursesCount: 3,
+                eventsCount: 8
+            },
+            {
+                id: 'exp-4',
+                name: 'Sarah Wijaya, M.Psi.',
+                role: 'Konselor Pernikahan & Co-Parenting',
+                experience: '10 Tahun Pengalaman',
+                avatarColor: 'bg-mustard-600',
+                initials: 'SW',
+                topics: ['Pre-Parenting', 'Co-Parenting Harmonis', 'Relasi Suami-Istri'],
+                bio: 'Membantu pasangan menyelaraskan visi pengasuhan, pembagian peran, dan menjaga kehangatan pernikahan setelah hadirnya buah hati.',
+                coursesCount: 2,
+                eventsCount: 10
+            },
+            {
+                id: 'exp-5',
+                name: 'Dimas Setiawan, S.Psi',
+                role: 'Konsultan Fatherhood & Aktivis Keluarga',
+                experience: '9 Tahun Pengalaman',
+                avatarColor: 'bg-sage-600',
+                initials: 'DS',
+                topics: ['Keterlibatan Ayah', 'Bonding Ayah-Anak', 'Permainan Edukatif'],
+                bio: 'Menggerakkan ribuan ayah di Indonesia untuk terlibat aktif dalam pengasuhan sehari-hari melalui pendekatan bermain yang bermakna.',
+                coursesCount: 2,
+                eventsCount: 15
+            },
+            {
+                id: 'exp-6',
+                name: 'Budi Santoso, M.Ed.',
+                role: 'Pendidik Anak Usia Dini & Praktisi Literasi',
+                experience: '16 Tahun Pengalaman',
+                avatarColor: 'bg-softblue-600',
+                initials: 'BS',
+                topics: ['Belajar Sambil Bermain', 'Pendampingan Belajar', 'Kemandirian Anak'],
+                bio: 'Merancang kurikulum bermain edukatif di rumah yang menumbuhkan rasa ingin tahu alami tanpa tekanan akademik dini.',
+                coursesCount: 3,
+                eventsCount: 11
+            }
+        ];
+
+        // ==================== 2. APPLICATION STATE (WITH LOCALSTORAGE) ====================
+        const DEFAULT_STATE = {
+            currentView: 'home',
+            selectedStageId: 'golden-age',
+            role: 'parent', // 'parent' | 'expert' | 'admin'
+            userProfile: {
+                name: 'Bunda Rina & Ayah Andi',
+                childName: 'Arka',
+                childStageId: 'golden-age',
+                city: 'Jakarta Selatan'
+            },
+            completedCourses: ['crs-1'],
+            bookmarkedCourses: ['crs-1', 'crs-2', 'crs-5'],
+            joinedGroups: ['Orang Tua Anak Usia Dini (Golden Age)', 'Ayah Aktif (Fatherhood)'],
+            registeredEvents: [],
+            reflections: [
+                {
+                    id: 'ref-1',
+                    date: '02 Des 2026',
+                    mood: 'Tenang & Reflektif',
+                    trigger: 'Anak menumpahkan susu saat aku sedang terburu-buru.',
+                    childhoodLink: 'Dulu waktu kecil aku sering dimarahi kalau ceroboh, jadi reaksi otomatisku hampir membentak.',
+                    nextStep: 'Tarik napas 3 detik, ambil lap bersama anak tanpa menyalahkannya.'
+                }
+            ],
+            communityPosts: COMMUNITY_POSTS,
+            courses: COURSES_DATA,
+            events: EVENTS_DATA,
+            academyFilterCategory: 'Semua',
+            eventFilterCity: 'Semua',
+            eventFilterCategory: 'Semua',
+            activeSimulatorId: 'sim-1',
+            simulatorSelectedOption: null
+        };
+
+        let appState = loadState();
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem('parentgrow_state_v1');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    return { ...DEFAULT_STATE, ...parsed };
+                }
+            } catch (e) {
+                console.warn('Gagal memuat localStorage:', e);
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('parentgrow_state_v1', JSON.stringify(appState));
+            } catch (e) {
+                console.warn('Gagal menyimpan localStorage:', e);
+            }
+        }
+
+        // ==================== 3. CORE UI HELPERS ====================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'success' ? 'bg-sage-700 text-white' : 'bg-peach-500 text-white';
+            toast.className = `${bgClass} px-4 py-3 rounded-2xl shadow-xl text-sm font-semibold flex items-center gap-2.5 pointer-events-auto animate-fade-in`;
+            toast.innerHTML = `
+                <i data-lucide="${type === 'success' ? 'check-circle-2' : 'sparkles'}" class="w-4 h-4 shrink-0"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function openModal(htmlContent) {
+            const modal = document.getElementById('global-modal');
+            document.getElementById('modal-body').innerHTML = htmlContent;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('global-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function updateNavHighlight() {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const target = btn.getAttribute('data-nav');
+                if (target === appState.currentView || (target === 'stages' && appState.currentView === 'stage-detail')) {
+                    btn.classList.add('tab-active');
+                    btn.classList.remove('text-slate-600');
+                } else {
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('text-slate-600');
+                }
+            });
+
+            // Update header role UI
+            const roleSelect = document.getElementById('header-role-select');
+            const mobileRoleSelect = document.getElementById('mobile-role-select');
+            const avatar = document.getElementById('header-avatar');
+            const username = document.getElementById('header-username');
+
+            if (roleSelect) roleSelect.value = appState.role;
+            if (mobileRoleSelect) mobileRoleSelect.value = appState.role;
+
+            if (appState.role === 'parent') {
+                avatar.textContent = 'R';
+                avatar.className = 'w-7 h-7 rounded-full bg-peach-400 text-white font-bold text-xs flex items-center justify-center';
+                username.textContent = appState.userProfile.name.split('&')[0].trim();
+            } else if (appState.role === 'expert') {
+                avatar.textContent = 'Dr';
+                avatar.className = 'w-7 h-7 rounded-full bg-sage-600 text-white font-bold text-xs flex items-center justify-center';
+                username.textContent = 'Dr. Nadya';
+            } else {
+                avatar.textContent = 'A';
+                avatar.className = 'w-7 h-7 rounded-full bg-softblue-600 text-white font-bold text-xs flex items-center justify-center';
+                username.textContent = 'Admin';
+            }
+        }
+
+        function switchRole(newRole) {
+            appState.role = newRole;
+            saveState();
+            updateNavHighlight();
+            const roleLabels = {
+                parent: 'Parent (Orang Tua)',
+                expert: 'Expert (Narasumber Ahli)',
+                admin: 'Admin Ekosistem'
+            };
+            showToast(`Beralih ke mode ${roleLabels[newRole]}`, 'info');
+            renderCurrentView();
+        }
+
+        function navigateTo(viewName) {
+            appState.currentView = viewName;
+            saveState();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            updateNavHighlight();
+            renderCurrentView();
+        }
+
+        function openStageDetail(stageId) {
+            appState.selectedStageId = stageId;
+            appState.currentView = 'stage-detail';
+            saveState();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            updateNavHighlight();
+            renderCurrentView();
+        }
+
+        // ==================== 4. VIEW RENDERERS ====================
+        function renderCurrentView() {
+            const container = document.getElementById('app-content');
+            switch (appState.currentView) {
+                case 'home':
+                    container.innerHTML = renderHomeView();
+                    break;
+                case 'stages':
+                    container.innerHTML = renderStagesView();
+                    break;
+                case 'stage-detail':
+                    container.innerHTML = renderStageDetailView(appState.selectedStageId);
+                    break;
+                case 'academy':
+                    container.innerHTML = renderAcademyView();
+                    break;
+                case 'simulator':
+                    container.innerHTML = renderSimulatorView();
+                    break;
+                case 'reflection':
+                    container.innerHTML = renderReflectionView();
+                    break;
+                case 'community':
+                    container.innerHTML = renderCommunityView();
+                    break;
+                case 'events':
+                    container.innerHTML = renderEventsView();
+                    break;
+                case 'experts':
+                    container.innerHTML = renderExpertsView();
+                    break;
+                case 'profile':
+                    container.innerHTML = renderProfileView();
+                    break;
+                default:
+                    container.innerHTML = renderHomeView();
+            }
+            lucide.createIcons();
+        }
+
+        // -------------------- VIEW: HOME / LANDING PAGE --------------------
+        function renderHomeView() {
+            const userStage = STAGES_DATA.find(s => s.id === appState.userProfile.childStageId) || STAGES_DATA[2];
+            const progressPercent = Math.round((appState.completedCourses.length / appState.courses.length) * 100);
+
+            return `
+            <div class="animate-fade-in">
+                <!-- HERO SECTION -->
+                <section class="relative overflow-hidden bg-gradient-to-b from-cream-100 via-cream-50 to-sage-50/40 pt-10 pb-16 md:py-20 border-b border-cream-200">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                            <!-- Hero Text -->
+                            <div class="lg:col-span-7 space-y-6">
+                                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sage-100 border border-sage-200 text-sage-700 text-xs sm:text-sm font-bold">
+                                    <span class="w-2 h-2 rounded-full bg-sage-500 animate-pulse"></span>
+                                    Ekosistem Pendidikan Parenting Berkelanjutan
+                                </div>
+                                
+                                <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-800 leading-[1.18] tracking-tight">
+                                    Temani Tumbuh Kembang Anak, <span class="text-sage-600">Mulai dari Bayi hingga Dewasa.</span>
+                                </h1>
+                                
+                                <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
+                                    Platform edukasi parenting berkelanjutan dengan materi interaktif, video ahli, simulasi pola asuh, komunitas orang tua, dan workshop offline untuk mendampingi setiap fase usia anak.
+                                </p>
+
+                                <!-- CTA Buttons -->
+                                <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                                    <button onclick="navigateTo('academy')" class="px-6 py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-sage-600/20 transition flex items-center gap-2">
+                                        <i data-lucide="play-circle" class="w-5 h-5"></i>
+                                        Mulai Belajar
+                                    </button>
+                                    <button onclick="navigateTo('stages')" class="px-6 py-3.5 rounded-2xl bg-white hover:bg-cream-100 text-sage-700 border-2 border-sage-200 font-bold text-sm sm:text-base transition flex items-center gap-2">
+                                        <i data-lucide="compass" class="w-5 h-5"></i>
+                                        Lihat Tahapan Usia
+                                    </button>
+                                    <button onclick="navigateTo('events')" class="px-5 py-3.5 rounded-2xl bg-peach-100 hover:bg-peach-200 text-peach-600 font-bold text-sm sm:text-base transition flex items-center gap-2">
+                                        <i data-lucide="calendar-heart" class="w-5 h-5"></i>
+                                        Ikuti Event
+                                    </button>
+                                </div>
+
+                                <!-- Personalized Recommendation Bar -->
+                                <div class="bg-white/90 backdrop-blur border border-cream-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-soft max-w-2xl">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-11 h-11 rounded-xl bg-peach-100 text-peach-500 flex items-center justify-center shrink-0">
+                                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-slate-500 font-medium">Rekomendasi untuk <strong class="text-slate-700">${appState.userProfile.childName}</strong> (${userStage.title}):</p>
+                                            <p class="text-sm font-bold text-sage-700">Lanjutkan modul "${userStage.topics[0]}"</p>
+                                        </div>
+                                    </div>
+                                    <button onclick="openStageDetail('${userStage.id}')" class="px-4 py-2 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-700 text-xs font-bold transition shrink-0">
+                                        Buka Panduan →
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Hero Family Illustration (Custom Warm SVG) -->
+                            <div class="lg:col-span-5">
+                                <div class="relative bg-gradient-to-br from-peach-100 via-cream-100 to-softblue-100 rounded-[2.5rem] p-6 sm:p-8 border border-white shadow-soft">
+                                    <svg viewBox="0 0 400 320" class="w-full h-auto drop-shadow-sm">
+                                        <!-- Soft Decorative Shapes -->
+                                        <circle cx="200" cy="160" r="130" fill="#FFFFFF" opacity="0.65"/>
+                                        <circle cx="80" cy="70" r="24" fill="#FBBF24" opacity="0.35"/>
+                                        <circle cx="330" cy="240" r="32" fill="#9EBFAC" opacity="0.4"/>
+                                        
+                                        <!-- Father (Left) -->
+                                        <circle cx="135" cy="115" r="26" fill="#386D96"/>
+                                        <path d="M90 235 C90 170, 180 170, 180 235 Z" fill="#4A89B8"/>
+                                        <circle cx="135" cy="118" r="21" fill="#FAD2B8"/>
+                                        <path d="M114 112 C114 92, 156 92, 156 112" fill="#2D3748"/>
+                                        <path d="M128 124 Q135 130 142 124" stroke="#2D3748" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+                                        <!-- Mother (Right) -->
+                                        <circle cx="265" cy="122" r="25" fill="#538368"/>
+                                        <path d="M220 235 C220 175, 310 175, 310 235 Z" fill="#74A087"/>
+                                        <circle cx="265" cy="125" r="20" fill="#FAD2B8"/>
+                                        <path d="M243 122 C243 96, 287 96, 287 122 C292 145, 285 158, 280 158" fill="#4A3525"/>
+                                        <path d="M258 130 Q265 136 272 130" stroke="#2D3748" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+                                        <!-- Child (Center Front) -->
+                                        <circle cx="200" cy="175" r="18" fill="#FAD2B8"/>
+                                        <path d="M182 170 C182 152, 218 152, 218 170" fill="#2D3748"/>
+                                        <path d="M168 245 C168 202, 232 202, 232 245 Z" fill="#FF9870"/>
+                                        <path d="M194 180 Q200 185 206 180" stroke="#2D3748" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+
+                                        <!-- Warm Heart Floating -->
+                                        <path d="M192 85 C192 77, 202 77, 202 85 C202 77, 212 77, 212 85 C212 96, 202 103, 202 103 C202 103, 192 96, 192 85 Z" fill="#F47645"/>
+                                        
+                                        <!-- Ground Pill -->
+                                        <rect x="65" y="235" width="270" height="16" rx="8" fill="#C6D9CD"/>
+                                    </svg>
+
+                                    <!-- Floating Stats Badges -->
+                                    <div class="grid grid-cols-3 gap-2 mt-2 text-center">
+                                        <div class="bg-white/95 rounded-2xl p-2.5 shadow-sm">
+                                            <p class="font-display font-extrabold text-sage-600 text-lg">6 Fase</p>
+                                            <p class="text-[11px] text-slate-500 font-medium">0–24 Tahun</p>
+                                        </div>
+                                        <div class="bg-white/95 rounded-2xl p-2.5 shadow-sm">
+                                            <p class="font-display font-extrabold text-peach-500 text-lg">15+ Ahli</p>
+                                            <p class="text-[11px] text-slate-500 font-medium">Psikolog & Dokter</p>
+                                        </div>
+                                        <div class="bg-white/95 rounded-2xl p-2.5 shadow-sm">
+                                            <p class="font-display font-extrabold text-softblue-600 text-lg">${progressPercent}%</p>
+                                            <p class="text-[11px] text-slate-500 font-medium">Progress Anda</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: MENGAPA PARENTING BERKELANJUTAN PENTING & APA YANG MEMBUAT BERBEDA -->
+                <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                    <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                        <span class="px-3.5 py-1 rounded-full bg-peach-100 text-peach-600 text-xs font-bold uppercase tracking-wider">Mengapa ParentGrow?</span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-800">Bukan Sekadar Artikel Parenting, Tapi Pendamping Seumur Hidup</h2>
+                        <p class="text-slate-600 text-sm sm:text-base">Setiap tahap usia anak membawa tantangan baru. Orang tua tidak dituntut sempurna, melainkan terus bertumbuh bersama anak.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-3xl p-7 border border-cream-200 shadow-card hover:shadow-soft transition">
+                            <div class="w-12 h-12 rounded-2xl bg-sage-100 text-sage-600 flex items-center justify-center mb-5">
+                                <i data-lucide="route" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-slate-800 mb-2">Kurikulum Sesuai Usia Anak</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">Materi tidak membanjiri Anda secara acak, melainkan terstruktur dari persiapan pranikah, bayi, golden age, sekolah, remaja, hingga dewasa muda.</p>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-7 border border-cream-200 shadow-card hover:shadow-soft transition">
+                            <div class="w-12 h-12 rounded-2xl bg-peach-100 text-peach-500 flex items-center justify-center mb-5">
+                                <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-slate-800 mb-2">Memutus Pola Asuh Negatif</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">Dilengkapi fitur <em>Self-Reflection</em> dan <em>Parenting Simulator</em> agar ayah dan ibu sadar pemicu emosi masa lalu sebelum merespons anak.</p>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-7 border border-cream-200 shadow-card hover:shadow-soft transition">
+                            <div class="w-12 h-12 rounded-2xl bg-softblue-100 text-softblue-600 flex items-center justify-center mb-5">
+                                <i data-lucide="users" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-slate-800 mb-2">Digital + Komunitas & Event Offline</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">Belajar mandiri lewat video ahli, lalu praktikkan bersama komunitas ayah-ibu dan workshop tatap muka di kota Anda.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: 6 TAHAPAN PERKEMBANGAN ANAK (PREVIEW GRID) -->
+                <section class="bg-sage-50/70 py-16 border-y border-sage-100">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                            <div>
+                                <span class="px-3.5 py-1 rounded-full bg-sage-200/70 text-sage-700 text-xs font-bold">Parenting Journey</span>
+                                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-800 mt-2">6 Tahapan Tumbuh Kembang Anak</h2>
+                                <p class="text-slate-600 text-sm sm:text-base mt-1">Pilih fase yang sedang keluarga Anda jalani untuk membuka materi, simulasi, dan kuis khusus.</p>
+                            </div>
+                            <button onclick="navigateTo('stages')" class="text-sm font-bold text-sage-700 hover:text-sage-800 flex items-center gap-1.5">
+                                Lihat Semua Detail Tahapan <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            ${STAGES_DATA.map(stage => renderStageCard(stage)).join('')}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: FATHERHOOD & CO-PARENTING HIGHLIGHT -->
+                <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                    <div class="bg-gradient-to-r from-softblue-50 via-cream-50 to-peach-50 rounded-[2.5rem] p-8 md:p-12 border border-softblue-200/70 shadow-soft">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                            <div class="lg:col-span-7 space-y-5">
+                                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-softblue-100 text-softblue-600 text-xs font-bold">
+                                    <i data-lucide="shield-check" class="w-4 h-4"></i> Fatherhood & Co-Parenting Hub
+                                </span>
+                                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-800">
+                                    Parenting Bukan Tugas Ibu Saja — <span class="text-softblue-600">Kehadiran Ayah Membentuk Ketangguhan Anak.</span>
+                                </h2>
+                                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                    Riset menunjukkan keterlibatan aktif ayah meningkatkan kecerdasan emosional, rasa percaya diri, dan stabilitas mental anak hingga dewasa. ParentGrow menghadirkan kelas khusus ayah, panduan co-parenting tanpa saling menyalahkan, serta ide bonding 15 menit sehari.
+                                </p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                                    <div class="bg-white/80 p-3.5 rounded-2xl border border-cream-200 flex items-start gap-3">
+                                        <span class="text-xl">⚽</span>
+                                        <div>
+                                            <p class="font-bold text-sm text-slate-800">Aktivitas Bonding Ayah-Anak</p>
+                                            <p class="text-xs text-slate-500">Ide bermain fisik & diskusi santai sesuai usia.</p>
+                                        </div>
+                                    </div>
+                                    <div class="bg-white/80 p-3.5 rounded-2xl border border-cream-200 flex items-start gap-3">
+                                        <span class="text-xl">🤝</span>
+                                        <div>
+                                            <p class="font-bold text-sm text-slate-800">Kompak Tanpa Debat</p>
+                                            <p class="text-xs text-slate-500">Menyatukan aturan ayah & ibu di rumah.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap gap-3 pt-2">
+                                    <button onclick="openCourseModal('crs-5')" class="px-5 py-3 rounded-2xl bg-softblue-600 hover:bg-softblue-500 text-white font-bold text-sm transition">
+                                        Ikuti Kelas Ayah
+                                    </button>
+                                    <button onclick="navigateTo('community')" class="px-5 py-3 rounded-2xl bg-white hover:bg-softblue-50 text-softblue-600 border border-softblue-200 font-bold text-sm transition">
+                                        Gabung Grup Ayah Aktif
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-5">
+                                <div class="bg-white rounded-3xl p-6 border border-cream-200 shadow-card text-center">
+                                    <svg viewBox="0 0 280 200" class="w-full h-44 mx-auto">
+                                        <rect width="280" height="200" rx="24" fill="#F0F6FA"/>
+                                        <circle cx="140" cy="105" r="72" fill="#DCEAF4"/>
+                                        <!-- Father playing with child on shoulders/side -->
+                                        <circle cx="115" cy="78" r="18" fill="#FAD2B8"/>
+                                        <path d="M97 72 C97 54, 133 54, 133 72" fill="#2D3748"/>
+                                        <path d="M82 165 C82 110, 148 110, 148 165 Z" fill="#4A89B8"/>
+                                        <!-- Child laughing -->
+                                        <circle cx="172" cy="105" r="15" fill="#FAD2B8"/>
+                                        <path d="M157 100 C157 86, 187 86, 187 100" fill="#2D3748"/>
+                                        <path d="M148 165 C148 125, 196 125, 196 165 Z" fill="#FF9870"/>
+                                        <!-- High five hands -->
+                                        <circle cx="144" cy="105" r="7" fill="#FBBF24"/>
+                                        <text x="140" y="34" text-anchor="middle" font-size="12" font-weight="bold" fill="#386D96">Tim Ayah & Ibu Hebat!</text>
+                                    </svg>
+                                    <p class="text-xs text-slate-500 mt-3 italic">"Anak tidak butuh ayah yang sempurna, anak butuh ayah yang hadir sepenuh hati."</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: HIGHLIGHT FITUR INTERAKTIF (SIMULATOR, REFLECTION, UPCOMING EVENTS) -->
+                <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Simulator Teaser -->
+                        <div class="bg-white rounded-3xl p-7 border border-cream-200 shadow-card flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="px-3 py-1 rounded-full bg-mustard-100 text-mustard-600 text-xs font-bold">🎭 Parenting Simulator</span>
+                                    <span class="text-xs text-slate-400">7 Studi Kasus Nyata</span>
+                                </div>
+                                <h3 class="font-display font-bold text-xl text-slate-800 mb-2">Latih Respons Anda Sebelum Situasi Sulit Terjadi</h3>
+                                <p class="text-sm text-slate-600 mb-5">Uji bagaimana Anda merespons saat anak tantrum di tempat umum, susah makan, berbohong, atau saat remaja menarik diri.</p>
+                                <div class="bg-cream-50 rounded-2xl p-4 border border-cream-200 mb-5">
+                                    <p class="text-xs font-bold text-sage-700 mb-1">Contoh Kasus:</p>
+                                    <p class="text-sm text-slate-700">"Anak 4 tahun menangis keras di minimarket karena permen tidak dibeli..."</p>
+                                </div>
+                            </div>
+                            <button onclick="navigateTo('simulator')" class="w-full py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-bold text-sm transition">
+                                Coba Simulasi Sekarang →
+                            </button>
+                        </div>
+
+                        <!-- Self-Reflection Teaser -->
+                        <div class="bg-white rounded-3xl p-7 border border-cream-200 shadow-card flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="px-3 py-1 rounded-full bg-peach-100 text-peach-600 text-xs font-bold">🪞 Reflective Parenting</span>
+                                    <span class="text-xs text-slate-400">Aman & Suportif</span>
+                                </div>
+                                <h3 class="font-display font-bold text-xl text-slate-800 mb-2">Kenali Emosi Diri Sendiri Sebelum Mengasuh Anak</h3>
+                                <p class="text-sm text-slate-600 mb-5">Ruang jeda hangat untuk merefleksikan pemicu emosi orang tua, pengaruh masa kecil, dan mencatat jurnal rasa syukur pengasuhan.</p>
+                                <div class="bg-peach-50 rounded-2xl p-4 border border-peach-100 mb-5">
+                                    <p class="text-xs font-bold text-peach-600 mb-1">Pertanyaan Refleksi Hari Ini:</p>
+                                    <p class="text-sm text-slate-700 italic">"Ketika anak melakukan kesalahan hari ini, suara siapa dari masa laluku yang muncul di kepalaku?"</p>
+                                </div>
+                            </div>
+                            <button onclick="navigateTo('reflection')" class="w-full py-3 rounded-2xl bg-peach-500 hover:bg-peach-400 text-white font-bold text-sm transition">
+                                Mulai Jurnal Refleksi →
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            `;
+        }
+
+        function renderStageCard(stage) {
+            const isUserChildStage = appState.userProfile.childStageId === stage.id;
+            return `
+            <div class="bg-white rounded-3xl p-6 border ${isUserChildStage ? 'border-sage-400 ring-2 ring-sage-200' : 'border-cream-200'} shadow-card hover:shadow-soft transition flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold ${stage.badgeBg}">Tahap ${stage.order} • ${stage.ageRange}</span>
+                        ${isUserChildStage ? '<span class="px-2.5 py-0.5 rounded-full bg-sage-600 text-white text-[10px] font-bold">Fase Anak Anda</span>' : ''}
+                    </div>
+                    
+                    <div class="mb-4 overflow-hidden rounded-2xl">
+                        ${stage.illustration}
+                    </div>
+
+                    <h3 class="font-display font-extrabold text-xl text-slate-800">${stage.title}</h3>
+                    <p class="text-xs font-semibold text-sage-600 mb-2">${stage.subtitle}</p>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">${stage.shortDesc}</p>
+
+                    <div class="space-y-1.5 mb-6">
+                        <p class="text-xs font-bold text-slate-700">Topik Utama:</p>
+                        <ul class="space-y-1">
+                            ${stage.topics.map(t => `
+                                <li class="text-xs text-slate-600 flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-sage-500 shrink-0"></span>
+                                    <span>${t}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+
+                <button onclick="openStageDetail('${stage.id}')" class="w-full py-3 px-4 rounded-2xl bg-sage-50 hover:bg-sage-600 text-sage-700 hover:text-white font-bold text-sm border border-sage-200 transition flex items-center justify-center gap-2">
+                    <span>Pelajari Tahap Ini</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+            `;
+        }
+
+        // -------------------- VIEW: ALL STAGES --------------------
+        function renderStagesView() {
+            return `
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
+                <div class="bg-gradient-to-r from-sage-100 via-cream-100 to-peach-100 rounded-3xl p-8 mb-10 border border-sage-200">
+                    <span class="px-3 py-1 rounded-full bg-white text-sage-700 text-xs font-bold">Peta Perjalanan Orang Tua</span>
+                    <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-800 mt-3">Tahapan Perkembangan Anak (0 – 24 Tahun)</h1>
+                    <p class="text-slate-600 text-sm sm:text-base max-w-3xl mt-2">
+                        Setiap fase usia membutuhkan pendekatan komunikasi dan pengasuhan yang berbeda. Klik salah satu tahapan di bawah untuk mengakses panduan lengkap, video ahli, studi kasus simulasi, dan kuis interaktif.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    ${STAGES_DATA.map(stage => renderStageCard(stage)).join('')}
+                </div>
+            </div>
+            `;
+        }
+
+        // -------------------- VIEW: STAGE DETAIL --------------------
+        function renderStageDetailView(stageId) {
+            const stage = STAGES_DATA.find(s => s.id === stageId) || STAGES_DATA[2];
+            const relatedCourse = appState.courses.find(c => c.id === stage.relatedCourseId) || appState.courses[0];
+            const relatedSim = SIMULATOR_CASES.find(s => s.id === stage.relatedSimId) || SIMULATOR_CASES[0];
+            const relatedEvent = appState.events.find(e => e.id === stage.relatedEventId) || appState.events[0];
+
+            return `
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
+                <!-- Breadcrumb & Stage Switcher -->
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <button onclick="navigateTo('stages')" class="inline-flex items-center gap-2 text-sm font-bold text-sage-700 hover:text-sage-800 bg-white px-4 py-2 rounded-xl border border-cream-200 shadow-sm">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Semua Tahapan
+                    </button>
+                    <div class="flex flex-wrap gap-1.5">
+                        ${STAGES_DATA.map(s => `
+                            <button onclick="openStageDetail('${s.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${s.id === stage.id ? 'bg-sage-600 text-white' : 'bg-white text-slate-600 border border-cream-200 hover:bg-sage-50'}">
+                                ${s.order}. ${s.title}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- Banner Ilustrasi Utama -->
+                <div class="${stage.bgLight} border ${stage.borderLight} rounded-[2rem] p-6 sm:p-10 mb-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-4">
+                            <span class="px-3.5 py-1 rounded-full text-xs font-bold ${stage.badgeBg}">Tahap ${stage.order} • ${stage.ageRange}</span>
+                            <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-800">${stage.title}: ${stage.subtitle}</h1>
+                            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">${stage.fullDesc}</p>
+                            
+                            <div class="pt-2">
+                                <p class="text-xs font-bold text-slate-600 uppercase tracking-wider mb-2.5">Fokus Kompetensi Orang Tua:</p>
+                                <div class="flex flex-wrap gap-2">
+                                    ${stage.topics.map(topic => `
+                                        <span class="px-3.5 py-1.5 rounded-xl bg-white border border-cream-200 text-xs font-semibold text-slate-700 shadow-sm">✓ ${topic}</span>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-5 bg-white/80 rounded-3xl p-4 border border-white shadow-soft">
+                            ${stage.illustration}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Grid: Video Edukasi, Artikel Pilihan, Simulasi, Kuis -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Left 8 Cols -->
+                    <div class="lg:col-span-8 space-y-8">
+                        <!-- Video Edukasi Rekomendasi -->
+                        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-cream-200 shadow-card">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-bold">🎥 Video Edukasi Ahli</span>
+                                <span class="text-xs text-slate-500">${relatedCourse.duration}</span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-slate-800 mb-2">${relatedCourse.title}</h3>
+                            <p class="text-sm text-slate-600 mb-4">${relatedCourse.summary}</p>
+                            <div class="flex flex-wrap items-center justify-between gap-4 bg-cream-50 p-4 rounded-2xl border border-cream-200">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-sage-600 text-white font-bold flex items-center justify-center text-sm">Dr</div>
+                                    <div>
+                                        <p class="text-sm font-bold text-slate-800">${relatedCourse.instructor}</p>
+                                        <p class="text-xs text-slate-500">Narasumber Tersertifikasi</p>
+                                    </div>
+                                </div>
+                                <button onclick="openCourseModal('${relatedCourse.id}')" class="px-5 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-bold text-xs sm:text-sm transition flex items-center gap-2">
+                                    <i data-lucide="play" class="w-4 h-4"></i> Tonton Modul Video
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Artikel Pilihan Tahap Ini -->
+                        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-cream-200 shadow-card">
+                            <span class="px-3 py-1 rounded-full bg-softblue-100 text-softblue-600 text-xs font-bold">📖 Artikel Pilihan Tahap ${stage.title}</span>
+                            <h3 class="font-display font-bold text-xl text-slate-800 mt-3 mb-3">Panduan Praktis: Menerapkan "${stage.topics[0]}" di Rumah</h3>
+                            <div class="space-y-3 text-sm text-slate-600 leading-relaxed">
+                                <p>Pada rentang usia <strong>${stage.ageRange}</strong>, kebutuhan psikologis utama anak adalah merasa dipahami dan didampingi secara konsisten. Orang tua sering terjebak ingin memperbaiki perilaku anak secara instan, padahal perilaku hanyalah puncak gunung es dari kebutuhan emosi yang belum terpenuhi.</p>
+                                <div class="bg-sage-50 border-l-4 border-sage-500 p-4 rounded-r-2xl text-slate-700">
+                                    <strong>Kunci Utama:</strong> Hadirkan koneksi sebelum koreksi. Luangkan minimal 15 menit waktu berkualitas tanpa gawai setiap hari untuk mendengarkan dunia anak.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kuis Singkat Interaktif -->
+                        <div class="bg-gradient-to-br from-cream-100 to-peach-50 rounded-3xl p-6 sm:p-7 border border-peach-200">
+                            <span class="px-3 py-1 rounded-full bg-peach-100 text-peach-600 text-xs font-bold">🧠 Kuis Singkat Pemahaman</span>
+                            <h3 class="font-display font-bold text-lg text-slate-800 mt-3 mb-4">${stage.quiz.question}</h3>
+                            <div class="space-y-2.5" id="stage-quiz-options">
+                                ${stage.quiz.options.map((opt, idx) => `
+                                    <button onclick="checkStageQuiz('${stage.id}', ${idx})" class="w-full text-left p-4 rounded-2xl bg-white hover:bg-sage-50 border border-cream-200 text-sm font-medium text-slate-700 transition flex items-start gap-3">
+                                        <span class="w-6 h-6 rounded-full bg-cream-100 text-slate-600 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${String.fromCharCode(65 + idx)}</span>
+                                        <span>${opt}</span>
+                                    </button>
+                                `).join('')}
+                            </div>
+                            <div id="stage-quiz-result" class="hidden mt-4 p-4 rounded-2xl text-sm"></div>
+                        </div>
+                    </div>
+
+                    <!-- Right 4 Cols -->
+                    <div class="lg:col-span-4 space-y-6">
+                        <!-- Simulasi Kasus Terkait -->
+                        <div class="bg-white rounded-3xl p-6 border border-cream-200 shadow-card">
+                            <span class="px-3 py-1 rounded-full bg-mustard-100 text-mustard-600 text-xs font-bold">🎭 Simulasi Kasus</span>
+                            <h4 class="font-display font-bold text-lg text-slate-800 mt-3 mb-2">${relatedSim.title}</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed mb-4">${relatedSim.scenario}</p>
+                            <button onclick="openSimulatorCase('${relatedSim.id}')" class="w-full py-2.5 rounded-xl bg-mustard-400 hover:bg-mustard-500 text-slate-900 font-bold text-xs transition">
+                                Latih Respons di Simulator →
+                            </button>
+                        </div>
+
+                        <!-- Rekomendasi Workshop Offline -->
+                        <div class="bg-white rounded-3xl p-6 border border-cream-200 shadow-card">
+                            <span class="px-3 py-1 rounded-full bg-peach-100 text-peach-600 text-xs font-bold">📅 Event Offline Terkait</span>
+                            <h4 class="font-display font-bold text-lg text-slate-800 mt-3 mb-1">${relatedEvent.title}</h4>
+                            <p class="text-xs text-slate-500 mb-3">📍 ${relatedEvent.city} • ${relatedEvent.date}</p>
+                            <p class="text-xs text-slate-600 mb-4">${relatedEvent.description}</p>
+                            <button onclick="registerEvent('${relatedEvent.id}')" class="w-full py-2.5 rounded-xl ${appState.registeredEvents.includes(relatedEvent.id) ? 'bg-sage-100 text-sage-700' : 'bg-peach-500 hover:bg-peach-400 text-white'} font-bold text-xs transition">
+                                ${appState.registeredEvents.includes(relatedEvent.id) ? '✓ Anda Sudah Terdaftar' : 'Daftar Workshop Ini'}
+                            </button>
+                        </div>
+
+                        <!-- Komunitas Terkait -->
+                        <div class="bg-sage-700 text-white rounded-3xl p-6 shadow-card">
+                            <span class="px-3 py-1 rounded-full bg-sage-600 text-sage-100 text-xs font-bold">💬 Ruang Diskusi</span>
+                            <h4 class="font-display font-bold text-lg mt-3 mb-2">${stage.relatedCommunityGroup}</h4>
+                            <p class="text-xs text-sage-100 mb-4">Berbagi cerita dan bertanya langsung dengan sesama orang tua di fase ${stage.title}.</p>
+                            <button onclick="navigateTo('community')" class="w-full py-2.5 rounded-xl bg-white text-sage-700 hover:bg-cream-100 font-bold text-xs transition">
+                                Masuk ke Komunitas
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        function checkStageQuiz(stageId, selectedIdx) {
+            const stage = STAGES_DATA.find(s => s.id === stageId);
+            const resultEl = document.getElementById('stage-quiz-result');
+            const isCorrect = selectedIdx === stage.quiz.answer;
+            resultEl.classList.remove('hidden');
+            if (isCorrect) {
+                resultEl.className = 'mt-4 p-4 rounded-2xl text-sm bg-sage-100 border border-sage-300 text-sage-800 animate-fade-in';
+                resultEl.innerHTML = `<strong>🎉 Tepat Sekali!</strong> ${stage.quiz.explanation}`;
+                showToast('Jawaban benar! Pemahaman Anda bertambah.');
+            } else {
+                resultEl.className = 'mt-4 p-4 rounded-2xl text-sm bg-peach-100 border border-peach-300 text-slate-800 animate-fade-in';
+                resultEl.innerHTML = `<strong>💡 Yuk kita tinjau lagi:</strong> ${stage.quiz.explanation}`;
+            }
+        }
+
+        // -------------------- VIEW: PARENTING ACADEMY --------------------
+        function renderAcademyView() {
+            const categories = [
+                'Semua',
+                'Positive Parenting',
+                'Komunikasi Orang Tua dan Anak',
+                'Trauma dan Pola Asuh Antargenerasi',
+                'Digital Parenting',
+                'Fatherhood',
+                'Co-Parenting'
+            ];
+
+            const filteredCourses = appState.academyFilterCategory === 'Semua'
+                ? appState.courses
+                : appState.courses.filter(c => c.category === appState.academyFilterCategory);
+
+            const completedCount = appState.completedCourses.length;
+            const totalCount = appState.courses.length;
+            const progressPercent = Math.round((completedCount / totalCount) * 100);
+
+            return `
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
+                <!-- Header + Learning Progress -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-white rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-soft mb-8">
+                    <div class="lg:col-span-8 space-y-2">
+                        <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-bold">🎓 Parenting Academy</span>
+                        <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-800">Kurikulum Belajar Orang Tua Berbasis Ahli</h1>
+                        <p class="text-sm text-slate-600">Video pembelajaran singkat, modul terstruktur, kuis interaktif, dan sertifikat penyelesaian kelas untuk mendampingi perjalanan pengasuhan Anda.</p>
+                    </div>
+                    <div class="lg:col-span-4 bg-sage-50 p-5 rounded-2xl border border-sage-200">
+                        <div class="flex items-center justify-between text-xs font-bold text-sage-700 mb-2">
+                            <span>Progress Belajar Anda</span>
+                            <span>${completedCount}/${totalCount} Kelas (${progressPercent}%)</span>
+                        </div>
+                        <div class="w-full h-3 bg-sage-200 rounded-full overflow-hidden mb-3">
+                            <div class="h-full bg-sage-600 rounded-full transition-all duration-500" style="width: ${progressPercent}%"></div>
+                        </div>
+                        <p class="text-[11px] text-slate-600">Selesaikan kelas untuk membuka <strong>Sertifikat Digital ParentGrow</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Expert Role Quick Upload Banner -->
+                ${appState.role === 'expert' ? `
+                <div class="bg-softblue-50 border border-softblue-200 rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">🩺</span>
+                        <div>
+                            <p class="font-bold text-sm text-softblue-600">Mode Narasumber Ahli Aktif</p>
+                            <p class="text-xs text-slate-600">Anda dapat menambahkan materi video atau modul kelas baru untuk orang tua.</p>
+                        </div>
+                    </div>
+                    <button onclick="openAddCourseModal()" class="px-4 py-2 rounded-xl bg-softblue-600 text-white font-bold text-xs hover:bg-softblue-500 transition">
+                        + Tambah Modul Materi Baru
+                    </button>
+                </div>
+                ` : ''}
+
+                <!-- Category Filter Pills -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6">
+                    ${categories.map(cat => `
+                        <button onclick="filterAcademy('${cat}')" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${appState.academyFilterCategory === cat ? 'bg-sage-600 text-white shadow-sm' : 'bg-white text-slate-600 border border-cream-200 hover:bg-sage-50'}">
+                            ${cat}
+                        </button>
+                    `).join('')}
+                </div>
+
+                <!-- Courses Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    ${filteredCourses.map(course => {
+                        const isCompleted = appState.completedCourses.includes(course.id);
+                        const isBookmarked = appState.bookmarkedCourses.includes(course.id);
+                        return `
+                        <div class="bg-white rounded-3xl border border-cream-200 shadow-card hover:shadow-soft transition overflow-hidden flex flex-col justify-between">
+                            <div>
+                                <!-- Thumbnail Header -->
+                                <div class="h-36 bg-gradient-to-r ${course.thumbColor} p-5 flex flex-col justify-between text-white relative">
+                                    <div class="flex items-center justify-between">
+                                        <span class="px-2.5 py-1 rounded-lg bg-white/20 backdrop-blur text-[11px] font-bold">${course.stage}</span>
+                                        <button onclick="toggleBookmark('${course.id}')" class="w-8 h-8 rounded-full bg-white/25 hover:bg-white/40 flex items-center justify-center transition" title="Simpan Materi">
+                                            <i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? 'fill-white text-white' : 'text-white'}"></i>
+                                        </button>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="px-2.5 py-0.5 rounded-md bg-black/20 text-[11px] font-medium">${course.category}</span>
+                                        ${isCompleted ? '<span class="px-2.5 py-0.5 rounded-md bg-mustard-400 text-slate-900 text-[11px] font-extrabold">✓ Selesai</span>' : ''}
+                                    </div>
+                                </div>
+
+                                <div class="p-6">
+                                    <h3 class="font-display font-bold text-lg text-slate-800 leading-snug mb-2">${course.title}</h3>
+                                    <p class="text-xs text-sage-700 font-semibold mb-2">Oleh: ${course.instructor}</p>
+                                    <p class="text-xs text-slate-600 leading-relaxed mb-4">${course.summary}</p>
+                                    
+                                    <div class="flex items-center justify-between text-xs text-slate-500 pt-3 border-t border-cream-100">
+                                        <span>🎬 ${course.duration}</span>
+                                        <span>⭐ ${course.rating} (${course.students})</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="px-6 pb-6 flex gap-2">
+                                <button onclick="openCourseModal('${course.id}')" class="flex-1 py-2.5 px-4 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-bold text-xs transition flex items-center justify-center gap-1.5">
+                                    <i data-lucide="play-circle" class="w-4 h-4"></i>
+                                    ${isCompleted ? 'Ulangi & Lihat Sertifikat' : 'Mulai Belajar'}
+                                </button>
+                            </div>
+                        </div>
+                        `;
+                    }).join('')}
+                </div>
+            </div>
+            `;
+        }
+
+        function filterAcademy(category) {
+            appState.academyFilterCategory = category;
+            renderCurrentView();
+        }
+
+        function toggleBookmark(courseId) {
+            const idx = appState.bookmarkedCourses.indexOf(courseId);
+            if (idx > -1) {
+                appState.bookmarkedCourses.splice(idx, 1);
+                showToast('Dihapus dari daftar simpan', 'info');
+            } else {
+                appState.bookmarkedCourses.push(courseId);
+                showToast('Materi disimpan ke bookmark Anda!');
+            }
+            saveState();
+            renderCurrentView();
+        }
+
+        function openCourseModal(courseId) {
+            const course = appState.courses.find(c => c.id === courseId) || appState.courses[0];
+            const isCompleted = appState.completedCourses.includes(course.id);
+
+            openModal(`
+                <div class="space-y-5">
+                    <div class="flex items-center gap-2">
+                        <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-bold">${course.category}</span>
+                        <span class="text-xs text-slate-500">${course.stage}</span>
+                    </div>
+
+                    <h2 class="font-display font-extrabold text-2xl text-slate-800">${course.title}</h2>
+                    <p class="text-xs font-semibold text-sage-700">Narasumber: ${course.instructor}</p>
+
+                    <!-- Simulated Video Player -->
+                    <div class="relative rounded-2xl overflow-hidden bg-slate-900 aspect-video flex flex-col items-center justify-center text-white p-6 text-center">
+                        <div class="w-16 h-16 rounded-full bg-peach-500/90 flex items-center justify-center mb-3 shadow-lg cursor-pointer hover:scale-105 transition" onclick="showToast('Memutar video pembelajaran ahli...')">
+                            <i data-lucide="play" class="w-8 h-8 fill-white ml-1"></i>
+                        </div>
+                        <p class="font-display font-bold text-base">Preview Video Pembelajaran Interaktif</p>
+                        <p class="text-xs text-slate-300 mt-1 max-w-md">${course.summary}</p>
+                    </div>
+
+                    <!-- Silabus Modul -->
+                    <div>
+                        <h4 class="font-display font-bold text-sm text-slate-800 mb-2.5">Silabus Pembelajaran:</h4>
+                        <div class="space-y-2">
+                            ${course.lessons.map((lesson, idx) => `
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-cream-50 border border-cream-200 text-xs">
+                                    <span class="font-semibold text-slate-700">${idx + 1}. ${lesson}</span>
+                                    <span class="text-sage-600 font-bold">✓ Tersedia</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Complete & Certificate Action -->
+                    <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                        <button onclick="completeCourse('${course.id}')" class="flex-1 py-3 px-5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-bold text-sm transition">
+                            ${isCompleted ? '✓ Kelas Telah Selesai' : 'Tandai Selesai & Klaim Sertifikat'}
+                        </button>
+                        ${isCompleted ? `
+                            <button onclick="showCertificate('${course.id}')" class="py-3 px-5 rounded-2xl bg-mustard-400 hover:bg-mustard-500 text-slate-900 font-bold text-sm transition">
+                                🏆 Lihat Sertifikat
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `);
+        }
+
+        function completeCourse(courseId) {
+            if (!appState.completedCourses.includes(courseId)) {
+                appState.completedCourses.push(courseId);
+                saveState();
+                showToast('Selamat! Anda menyelesaikan kelas & memperoleh sertifikat.');
+            }
+            showCertificate(courseId);
+            renderCurrentView();
+        }
+
+        function showCertificate(courseId) {
+            const course = appState.courses.find(c => c.id === courseId);
+            openModal(`
+                <div class="text-center space-y-5 py-4">
+                    <div class="border-4 border-double border-sage-400 bg-gradient-to-b from-cream-50 to-sage-50 rounded-3xl p-6 sm:p-8">
+                        <div class="w-12 h-12 rounded-2xl bg-sage-600 text-white flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="award" class="w-7 h-7"></i>
+                        </div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-sage-600">Sertifikat Penyelesaian Kelas</p>
+                        <h3 class="font-display font-extrabold text-2xl text-slate-800 mt-1">ParentGrow Academy</h3>
+                        <p class="text-xs text-slate-500 mt-4">Diberikan dengan bangga kepada:</p>
+                        <p class="font-display font-extrabold text-xl text-peach-500 my-1">${appState.userProfile.name}</p>
+                        <p class="text-xs text-slate-600">Telah menyelesaikan modul pembelajaran:</p>
+                        <p class="font-bold text-sm text-slate-800 mt-1">"${course.title}"</p>
+                        <div class="mt-6 pt-4 border-t border-sage-200 flex items-center justify-between text-[11px] text-slate-500">
+                            <span>Narasumber: ${course.instructor}</span>
+                            <span>Desember 2026</span>
+                        </div>
+                    </div>
+                    <button onclick="showToast('Sertifikat siap diunduh!'); closeModal();" class="px-6 py-2.5 rounded-xl bg-sage-600 text-white font-bold text-sm">
+                        Unduh / Tutup
+                    </button>
+                </div>
+            `);
+        }
+
+        // -------------------- VIEW: PARENTING SIMULATOR --------------------
+        function renderSimulatorView() {
+            const activeCase = SIMULATOR_CASES.find(c => c.id === appState.activeSimulatorId) || SIMULATOR_CASES[0];
+
+            return `
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
+                <div class="max-w-3xl mb-8">
+                    <span class="px-3 py-1 rounded-full bg-mustard-100 text-mustard-600 text-xs font-bold">🎭 Parenting Simulator</span>
+                    <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-800 mt-2">Simulasi Interaktif Situasi Pengasuhan</h1>
+                    <p class="text-sm sm:text-base text-slate-600 mt-1">Pilih studi kasus di bawah ini, tentukan bagaimana Anda akan merespons, dan pelajari analisis prinsip parenting positif dari para ahli.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Case Selector Sidebar -->
+                    <div class="lg:col-span-4 space-y-2.5">
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider px-1">Pilih Kasus Pengasuhan (7):</p>
+                        ${SIMULATOR_CASES.map((item, index) => `
+                            <button onclick="selectSimulatorCase('${item.id}')" class="w-full text-left p-4 rounded-2xl border transition ${item.id === activeCase.id ? 'bg-sage-600 text-white border-sage-600 shadow-md' : 'bg-white text-slate-700 border-cream-200 hover:bg-sage-50'}">
+                                <div class="flex items-center justify-between text-[11px] mb-1 ${item.id === activeCase.id ? 'text-sage-100' : 'text-slate-400'}">
+                                    <span>Kasus #${index + 1}</span>
+                                    <span>${item.ageTag}</span>
+                                </div>
+                                <p class="font-bold text-sm">${item.title}</p>
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <!-- Interactive Simulation Stage -->
+                    <div class="lg:col-span-8">
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-soft space-y-6">
+                            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-cream-100">
+                                <span class="px-3 py-1 rounded-full bg-peach-100 text-peach-600 text-xs font-bold">${activeCase.ageTag}</span>
+                                <span class="text-xs text-slate-400 font-medium">Mode Latihan Empati</span>
+                            </div>
+
+                            <div>
+                                <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-800 mb-3">${activeCase.title}</h2>
+                                <div class="bg-cream-100/80 border border-cream-200 rounded-2xl p-5 text-slate-700 text-sm sm:text-base leading-relaxed">
+                                    <strong>Situasi:</strong> ${activeCase.scenario}
+                                </div>
+                            </div>
+
+                            <div class="space-y-3">
+                                <p class="text-sm font-bold text-slate-800">Bagaimana respons Anda saat menghadapi situasi ini?</p>
+                                ${activeCase.options.map((opt, idx) => {
+                                    const isSelected = appState.simulatorSelectedOption === idx;
+                                    let btnStyle = 'bg-white hover:bg-cream-50 border-cream-200 text-slate-700';
+                                    if (isSelected) {
+                                        btnStyle = opt.isBest
+                                            ? 'bg-sage-50 border-sage-500 ring-2 ring-sage-200 text-sage-900'
+                                            : 'bg-peach-50 border-peach-400 ring-2 ring-peach-200 text-slate-900';
+                                    }
+                                    return `
+                                    <button onclick="chooseSimulatorOption(${idx})" class="w-full text-left p-4 rounded-2xl border-2 transition text-sm leading-relaxed ${btnStyle}">
+                                        ${opt.text}
+                                    </button>
+                                    `;
+                                }).join('')}
+                            </div>
+
+                            <!-- Feedback Result Box -->
+                            ${appState.simulatorSelectedOption !== null ? (() => {
+                                const chosen = activeCase.options[appState.simulatorSelectedOption];
+                                return `
+                                <div class="rounded-2xl p-5 border ${chosen.isBest ? 'bg-sage-50 border-sage-300' : 'bg-peach-50 border-peach-300'} space-y-3 animate-fade-in">
+                                    <div class="flex items-center gap-2">
+                                        <span class="px-3 py-1 rounded-full text-xs font-extrabold ${chosen.isBest ? 'bg-sage-600 text-white' : 'bg-peach-500 text-white'}">
+                                            ${chosen.isBest ? '🌟 ' + chosen.score : '💡 ' + chosen.score}
+                                        </span>
+                                    </div>
+                                    <p class="text-sm text-slate-800 leading-relaxed">${chosen.feedback}</p>
+                                    <div class="bg-white/90 rounded-xl p-4 border border-cream-200 text-xs text-slate-700">
+                                        <strong class="text-sage-700 block mb-1">🩺 Insight Ahli:</strong>
+                                        ${activeCase.expertInsight}
+                                    </div>
+                                </div>
+                                `;
+                            })() : ''}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        function selectSimulatorCase(caseId) {
+            appState.activeSimulatorId = caseId;
+            appState.simulatorSelectedOption = null;
+            renderCurrentView();
+        }
+
+        function openSimulatorCase(caseId) {
+            appState.activeSimulatorId = caseId;
+            appState.simulatorSelectedOption = null;
+            navigateTo('simulator');
+        }
+
+        function chooseSimulatorOption(optionIdx) {
+            appState.simulatorSelectedOption = optionIdx;
+            renderCurrentView();
+        }
+
+        // -------------------- VIEW: SELF-REFLECTION --------------------
+        function renderReflectionView() {
+            return `
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
+                <!-- Warm Safe Space Header -->
+                <div class="bg-gradient-to-r from-peach-50 via-cream-100 to-sage-50 rounded-3xl p-7 sm:p-10 border border-peach-200/70 mb-8">
+                    <div class="max-w-3xl space-y-3">
+                        <span class="px-3.5 py-1 rounded-full bg-white text-peach-600 text-xs font-bold">🪞 Reflective Parenting Space</span>
+                        <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-800">Jeda Sejenak: Merawat Hati Orang Tua</h1>
+                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                            Ruang ini bersifat edukatif dan suportif (bukan diagnosis klinis). Banyak reaksi marah atau cemas kita kepada anak sebenarnya berasal dari kelelahan atau luka pengasuhan masa lalu. Mari kenali diri dengan lembut tanpa menghakimi.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Left: Interactive Self-Check & Journal Form -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- 3-Step Pause Guide -->
+                        <div class="bg-white rounded-3xl p-6 border border-cream-200 shadow-card">
+                            <h3 class="font-display font-bold text-lg text-slate-800 mb-4">🌿 Teknik "Jeda 10 Detik" Sebelum Merespons Anak</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div class="bg-sage-50 p-4 rounded-2xl border border-sage-100">
+                                    <span class="font-extrabold text-sage-600 text-sm">1. Sadari Tubuh</span>
+                                    <p class="text-xs text-slate-600 mt-1">Rasakan detak jantung, bahu tegang, atau rahang mengeras saat emosi naik.</p>
+                                </div>
+                                <div class="bg-softblue-50 p-4 rounded-2xl border border-softblue-100">
+                                    <span class="font-extrabold text-softblue-600 text-sm">2. Tarik Napas</span>
+                                    <p class="text-xs text-slate-600 mt-1">Tarik napas 4 detik, hembuskan 6 detik untuk menenangkan sistem saraf.</p>
+                                </div>
+                                <div class="bg-peach-50 p-4 rounded-2xl border border-peach-100">
+                                    <span class="font-extrabold text-peach-600 text-sm">3. Pilih Respons</span>
+                                    <p class="text-xs text-slate-600 mt-1">Tanyakan: "Apakah anak butuh dimarahi, atau butuh dibimbing?"</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Journal Form -->
+                        <form onsubmit="saveReflectionEntry(event)" class="bg-white rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-soft space-y-4">
+                            <h3 class="font-display font-bold text-xl text-slate-800">✍️ Jurnal Refleksi Pengasuhan</h3>
+                            
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">Bagaimana perasaan Anda sebagai orang tua hari ini?</label>
+                                <select id="ref-mood" class="w-full p-3 rounded-xl bg-cream-50 border border-cream-200 text-sm font-medium focus:outline-none focus:border-sage-500">
+                                    <option value="Tenang & Bersyukur">🌱 Tenang & Bersyukur</option>
+                                    <option value="Lelah tapi Berusaha Sabar">🌤️ Lelah tapi Berusaha Sabar</option>
+                                    <option value="Mudah Terpancing Emosi">🌧️ Mudah Terpancing Emosi</option>
+                                    <option value="Merasa Bersalah / Kewalahan">💛 Merasa Bersalah / Kewalahan</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">1. Situasi apa yang paling memicu emosi Anda akhir-akhir ini?</label>
+                                <textarea id="ref-trigger" required rows="2" placeholder="Contoh: Saat anak susah diminta mandi sore padahal saya sedang lelah..." class="w-full p-3 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:border-sage-500"></textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">2. Bagaimana dulu masa kecil Anda diperlakukan saat berada di situasi serupa?</label>
+                                <textarea id="ref-childhood" required rows="2" placeholder="Contoh: Dulu saya langsung dimarahi jika terlambat melakukan sesuatu..." class="w-full p-3 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:border-sage-500"></textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">3. Langkah kecil penuh kasih apa yang ingin Anda coba besok?</label>
+                                <textarea id="ref-next" required rows="2" placeholder="Contoh: Mengingatkan anak 10 menit sebelum jam mandi dengan permainan..." class="w-full p-3 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:border-sage-500"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-bold text-sm transition shadow-sm">
+                                Simpan Catatan Refleksi Pribadi
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Right: Self-Check & Saved Reflections -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <!-- Quick Self-Check Card -->
+                        <div class="bg-sage-700 text-white rounded-3xl p-6 shadow-card space-y-4">
+                            <span class="px-3 py-1 rounded-full bg-sage-600 text-sage-100 text-xs font-bold">Self-Check Pola Asuh</span>
+                            <h3 class="font-display font-bold text-lg">Cek Kesehatan Energi Emosi Anda</h3>
+                            <p class="text-xs text-sage-100 leading-relaxed">Jika Anda sering merasa mudah meledak pada hal kecil, itu bukan tanda Anda orang tua yang buruk—itu tanda tangki energi Anda sedang kosong dan butuh dukungan pasangan atau waktu istirahat.</p>
+                            <div class="bg-sage-600/70 p-4 rounded-2xl text-xs space-y-2">
+                                <p class="font-bold text-peach-200">Afirmasi untuk Anda hari ini:</p>
+                                <p class="italic">"Aku sedang belajar menjadi orang tua yang lebih baik dari hari kemarin. Kesalahan hari ini bisa kuperbaiki dengan permintaan maaf yang tulus."</p>
+                            </div>
+                        </div>
+
+                        <!-- Saved Reflections History -->
+                        <div class="bg-white rounded-3xl p-6 border border-cream-200 shadow-card space-y-4">
+                            <h4 class="font-display font-bold text-base text-slate-800">Riwayat Jurnal Refleksi (${appState.reflections.length})</h4>
+                            <div class="space-y-3 max-h-96 overflow-y-auto pr-1">
+                                ${appState.reflections.map(ref => `
+                                    <div class="p-4 rounded-2xl bg-cream-50 border border-cream-200 space-y-2">
+                                        <div class="flex items-center justify-between text-xs">
+                                            <span class="font-bold text-sage-700">${ref.mood}</span>
+                                            <span class="text-slate-400">${ref.date}</span>
+                                        </div>
+                                        <p class="text-xs text-slate-700"><strong>Pemicu:</strong> ${ref.trigger}</p>
+                                        <p class="text-xs text-slate-600"><strong>Kaitan Masa Kecil:</strong> ${ref.childhoodLink}</p>
+                                        <p class="text-xs text-peach-600 font-semibold"><strong>Langkah Baru:</strong> ${ref.nextStep}</p>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        function saveReflectionEntry(e) {
+            e.preventDefault();
+            const mood = document.getElementById('ref-mood').value;
+            const trigger = document.getElementById('ref-trigger').value;
+            const childhoodLink = document.getElementById('ref-childhood').value;
+            const nextStep = document.getElementById('ref-next').value;
+
+            appState.reflections.unshift({
+                id: 'ref-' + Date.now(),
+                date: 'Hari ini',
+                mood,
+                trigger,
+                childhoodLink,
+                nextStep
+            });
+            saveState();
+            showToast('Catatan refleksi Anda tersimpan dengan aman 💛');
+            renderCurrentView();
+        }
+
+        // -------------------- VIEW: COMMUNITY --------------------
+        function renderCommunityView() {
+            const groups = [
+                { name: 'Orang Tua Bayi (0-2 Tahun)', members: '1.240 Orang Tua', icon: '👶' },
+                { name: 'Orang Tua Anak Usia Dini (Golden Age)', members: '2.180 Orang Tua', icon: '🧸' },
+                { name: 'Orang Tua Remaja (13-18 Tahun)', members: '960 Orang Tua', icon: '🎧' },
+                { name: 'Ayah Aktif (Fatherhood)', members: '1.510 Ayah', icon: '🧔' },
+                { name: 'Keluarga Muda & Calon Orang Tua', members: '890 Pasangan', icon: '🌱' }
+            ];
+
+            return `
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-bold">💬 ParentGrow Community</span>
+                        <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-800 mt-2">Belajar Bersama, Tidak Pernah Sendirian</h1>
+                        <p class="text-sm text-slate-600 mt-1">Ruang aman bebas penghakiman untuk berbagi cerita, bertanya pada ahli, dan saling menguatkan antar orang tua.</p>
+                    </div>
+                    <button onclick="openNewPostModal()" class="px-5 py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-bold text-sm shadow-sm transition self-start">
+                        + Buat Diskusi / Cerita Baru
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Left: Topic Groups -->
+                    <div class="lg:col-span-4 space-y-4">
+                        <div class="bg-white rounded-3xl p-5 border border-cream-200 shadow-card">
+                            <h3 class="font-display font-bold text-base text-slate-800 mb-3">Grup Komunitas Tahap Usia</h3>
+                            <div class="space-y-2.5">
+                                ${groups.map(g => {
+                                    const joined = appState.joinedGroups.includes(g.name);
+                                    return `
+                                    <div class="p-3.5 rounded-2xl bg-cream-50 border border-cream-200 flex items-center justify-between gap-2">
+                                        <div class="flex items-center gap-2.5">
+                                            <span class="text-xl">${g.icon}</span>
+                                            <div>
+                                                <p class="text-xs font-bold text-slate-800">${g.name}</p>
+                                                <p class="text-[11px] text-slate-500">${g.members}</p>
+                                            </div>
+                                        </div>
+                                        <button onclick="toggleJoinGroup('${g.name}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold transition shrink-0 ${joined ? 'bg-sage-100 text-sage-700' : 'bg-sage-600 text-white hover:bg-sage-700'}">
+                                            ${joined ? '✓ Bergabung' : '+ Gabung'}
+                                        </button>
+                                    </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Live Q&A Schedule Banner -->
+                        <div class="bg-peach-50 border border-peach-200 rounded-3xl p-5 space-y-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-peach-500 text-white text-[10px] font-bold">LIVE Q&A MINGGUAN</span>
+                            <h4 class="font-display font-bold text-base text-slate-800">Tanya Jawab Bersama Psikolog Anak</h4>
+                            <p class="text-xs text-slate-600">Setiap Kamis malam pukul 19.30 WIB di forum komunitas. Kirim pertanyaan Anda kapan saja!</p>
+                        </div>
+                    </div>
+
+                    <!-- Right: Discussion Feed -->
+                    <div class="lg:col-span-8 space-y-5">
+                        ${appState.communityPosts.map(post => `
+                            <div class="bg-white rounded-3xl p-6 border border-cream-200 shadow-card space-y-4">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full ${post.avatarBg} text-white font-bold flex items-center justify-center text-sm">
+                                            ${post.author.charAt(0)}
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-bold text-slate-800">${post.author}</p>
+                                            <p class="text-xs text-sage-600 font-semibold">${post.group} • <span class="text-slate-400 font-normal">${post.time}</span></p>
+                                        </div>
+                                    </div>
+                                    ${appState.role === 'admin' ? `
+                                        <button onclick="deleteCommunityPost('${post.id}')" class="text-xs text-peach-600 hover:underline font-bold">Moderasi Hapus</button>
+                                    ` : ''}
+                                </div>
+
+                                <div>
+                                    <h3 class="font-display font-bold text-lg text-slate-800 mb-1.5">${post.title}</h3>
+                                    <p class="text-sm text-slate-600 leading-relaxed">${post.content}</p>
+                                </div>
+
+                                ${post.expertReply ? `
+                                    <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4 space-y-1">
+                                        <div class="flex items-center gap-1.5 text-xs font-bold text-sage-700">
+                                            <i data-lucide="badge-check" class="w-4 h-4"></i>
+                                            <span>Tanggapan Ahli: ${post.expertReply.expertName}</span>
+                                        </div>
+                                        <p class="text-xs text-slate-700 leading-relaxed">${post.expertReply.text}</p>
+                                    </div>
+                                ` : ''}
+
+                                <!-- Replies -->
+                                ${post.replies.length > 0 ? `
+                                    <div class="space-y-2 pl-4 border-l-2 border-cream-200">
+                                        ${post.replies.map(r => `
+                                            <div class="bg-cream-50 rounded-xl p-3 text-xs">
+                                                <span class="font-bold text-slate-800">${r.user}:</span>
+                                                <span class="text-slate-600">${r.text}</span>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                ` : ''}
+
+                                <!-- Actions: Like & Reply -->
+                                <div class="pt-2 border-t border-cream-100 flex flex-wrap items-center justify-between gap-3">
+                                    <button onclick="toggleLikePost('${post.id}')" class="inline-flex items-center gap-1.5 text-xs font-bold ${post.liked ? 'text-peach-500' : 'text-slate-500 hover:text-peach-500'}">
+                                        <i data-lucide="heart" class="w-4 h-4 ${post.liked ? 'fill-peach-500' : ''}"></i>
+                                        <span>${post.likes} Dukungan Hangat</span>
+                                    </button>
+
+                                    <div class="flex items-center gap-2 flex-1 max-w-md">
+                                        <input type="text" id="reply-input-${post.id}" placeholder="${appState.role === 'expert' ? 'Tulis jawaban ahli...' : 'Tulis balasan suportif...'}" class="flex-1 px-3 py-1.5 rounded-xl bg-cream-50 border border-cream-200 text-xs focus:outline-none focus:border-sage-500">
+                                        <button onclick="addPostReply('${post.id}')" class="px-3.5 py-1.5 rounded-xl bg-sage-600 text-white text-xs font-bold hover:bg-sage-700">Kirim</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        function toggleJoinGroup(groupName) {
+            const idx = appState.joinedGroups.indexOf(groupName);
+            if (idx > -1) {
+                appState.joinedGroups.splice(idx, 1);
+                showToast(`Keluar dari grup ${groupName}`, 'info');
+            } else {
+                appState.joinedGroups.push(groupName);
+                showToast(`Selamat bergabung di grup ${groupName}!`);
+            }
+            saveState();
+            renderCurrentView();
+        }
+
+        function toggleLikePost(postId) {
+            const post = appState.communityPosts.find(p => p.id === postId);
+            if (post) {
+                post.liked = !post.liked;
+                post.likes += post.liked ? 1 : -1;
+                saveState();
+                renderCurrentView();
+            }
+        }
+
+        function addPostReply(postId) {
+            const input = document.getElementById(`reply-input-${postId}`);
+            const text = input.value.trim();
+            if (!text) return;
+
+            const post = appState.communityPosts.find(p => p.id === postId);
+            if (post) {
+                if (appState.role === 'expert') {
+                    post.expertReply = {
+                        expertName: 'Dr. Nadya Rahmawati, M.Psi.',
+                        text
+                    };
+                    showToast('Jawaban ahli berhasil dipublikasikan!');
+                } else {
+                    post.replies.push({
+                        user: appState.userProfile.name.split('&')[0].trim(),
+                        text
+                    });
+                    showToast('Balasan Anda terkirim!');
+                }
+                saveState();
+                renderCurrentView();
+            }
+        }
+
+        function deleteCommunityPost(postId) {
+            appState.communityPosts = appState.communityPosts.filter(p => p.id !== postId);
+            saveState();
+            showToast('Postingan dihapus oleh Admin', 'info');
+            renderCurrentView();
+        }
+
+        function openNewPostModal() {
+            openModal(`
+                <form onsubmit="submitNewPost(event)" class="space-y-4">
+                    <h3 class="font-display font-extrabold text-xl text-slate-800">Bagikan Cerita atau Pertanyaan</h3>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Grup Topik</label>
+                        <select id="new-post-group" class="w-full p-3 rounded-xl bg-cream-50 border border-cream-200 text-sm">
+                            <option value="Orang Tua Anak Usia Dini (Golden Age)">Orang Tua Anak Usia Dini (Golden Age)</option>
+                            <option value="Orang Tua Bayi (0-2 Tahun)">Orang Tua Bayi (0-2 Tahun)</option>
+                            <option value="Orang Tua Remaja (13-18 Tahun)">Orang Tua Remaja (13-18 Tahun)</option>
+                            <option value="Ayah Aktif (Fatherhood)">Ayah Aktif (Fatherhood)</option>
+                            <option value="Keluarga Muda & Calon Orang Tua">Keluarga Muda & Calon Orang Tua</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Judul Diskusi</label>
+                        <input type="text" id="new-post-title" required placeholder="Contoh: Tips membiasakan anak tidur tepat waktu?" class="w-full p-3 rounded-xl bg-cream-50 border border-cream-200 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Cerita / Pertanyaan Anda</label>
+                        <textarea id="new-post-content" required rows="4" placeholder="Tuliskan pengalaman atau pertanyaan Anda di sini..." class="w-full p-3 rounded-xl bg-cream-50 border border-cream-200 text-sm"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-2xl bg-sage-600 text-white font-bold text-sm hover:bg-sage-700">
+                        Publikasikan ke Komunitas
+                    </button>
+                </form>
+            `);
+        }
+
+        function submitNewPost(e) {
+            e.preventDefault();
+            const group = document.getElementById('new-post-group').value;
+            const title = document.getElementById('new-post-title').value;
+            const content = document.getElementById('new-post-content').value;
+
+            appState.communityPosts.unshift({
+                id: 'post-' + Date.now(),
+                group,
+                author: `${appState.userProfile.name} (Orang Tua ${appState.userProfile.childName})`,
+                avatarBg: 'bg-peach-400',
+                time: 'Baru saja',
+                title,
+                content,
+                likes: 1,
+                liked: true,
+                expertReply: null,
+                replies: []
+            });
+            saveState();
+            closeModal();
+            showToast('Diskusi berhasil dipublikasikan!');
+            renderCurrentView();
+        }
+
+        // -------------------- VIEW: OFFLINE EVENTS & WORKSHOPS --------------------
+        function renderEventsView() {
+            const cities = ['Semua', 'Jakarta Selatan', 'Bandung', 'Surabaya', 'Yogyakarta'];
+            const categories = ['Semua', 'Seminar Parenting', 'Workshop Positive Parenting', 'Kelas Ayah', 'Family Bonding Class', 'Diskusi Remaja', 'Konsultasi Bersama Ahli'];
+
+            const filteredEvents = appState.events.filter(ev => {
+                const matchCity = appState.eventFilterCity === 'Semua' || ev.city === appState.eventFilterCity;
+                const matchCat = appState.eventFilterCategory === 'Semua' || ev.category === appState.eventFilterCategory;
+                return matchCity && matchCat;
+            });
+
+            const userStage = STAGES_DATA.find(s => s.id === appState.userProfile.childStageId);
+
+            return `
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-peach-100 text-peach-600 text-xs font-bold">📅 Offline Events & Workshops</span>
+                        <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-800 mt-2">Seminar, Kelas Ayah & Workshop Tatap Muka</h1>
+                        <p class="text-sm text-slate-600 mt-1">Hubungkan pembelajaran digital dengan praktik langsung bersama psikolog, dokter anak, dan komunitas orang tua di kota Anda.</p>
+                    </div>
+                    ${(appState.role === 'admin' || appState.role === 'expert') ? `
+                        <button onclick="openAddEventModal()" class="px-5 py-3 rounded-2xl bg-peach-500 hover:bg-peach-400 text-white font-bold text-xs shadow-sm transition">
+                            + Buat Event Offline Baru
+                        </button>
+                    ` : ''}
+                </div>
+
+                <!-- Filters Bar -->
+                <div class="bg-white rounded-3xl p-5 border border-cream-200 shadow-card mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-center">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Filter Kota</label>
+                        <select onchange="filterEvents('city', this.value)" class="w-full p-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm font-semibold text-slate-700">
+                            ${cities.map(c => `<option value="${c}" ${appState.eventFilterCity === c ? 'selected' : ''}>📍 ${c}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Filter Kategori</label>
+                        <select onchange="filterEvents('category', this.value)" class="w-full p-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm font-semibold text-slate-700">
+                            ${categories.map(cat => `<option value="${cat}" ${appState.eventFilterCategory === cat ? 'selected' : ''}>🏷️ ${cat}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="bg-sage-50 p-3 rounded-2xl border border-sage-200 text-xs">
+                        <span class="font-bold text-sage-700 block">✨ Rekomendasi Usia Anak Anda:</span>
+                        <span class="text-slate-600">Menampilkan event relevan untuk fase <strong>${userStage ? userStage.title : 'Golden Age'}</strong></span>
+                    </div>
+                </div>
+
+                <!-- Events Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    ${filteredEvents.map(ev => {
+                        const isRegistered = appState.registeredEvents.includes(ev.id);
+                        const remainingQuota = ev.quota - ev.registeredCount - (isRegistered ? 1 : 0);
+                        return `
+                        <div class="bg-white rounded-3xl border border-cream-200 shadow-card hover:shadow-soft transition overflow-hidden flex flex-col justify-between">
+                            <div>
+                                <!-- Poster Header -->
+                                <div class="p-5 bg-gradient-to-br from-cream-100 via-peach-50 to-sage-50 border-b border-cream-200">
+                                    <div class="flex items-center justify-between gap-2 mb-3">
+                                        <span class="px-2.5 py-1 rounded-lg bg-white text-peach-600 text-[11px] font-bold shadow-sm">${ev.category}</span>
+                                        ${ev.popular ? '<span class="px-2.5 py-0.5 rounded-full bg-mustard-400 text-slate-900 text-[10px] font-extrabold">🔥 Populer</span>' : ''}
+                                    </div>
+                                    <h3 class="font-display font-extrabold text-lg text-slate-800 leading-snug">${ev.title}</h3>
+                                    <p class="text-xs text-sage-700 font-semibold mt-1">Tahap: ${ev.stageTag}</p>
+                                </div>
+
+                                <div class="p-6 space-y-3 text-xs text-slate-600">
+                                    <p class="leading-relaxed">${ev.description}</p>
+                                    <div class="space-y-1.5 pt-2 border-t border-cream-100">
+                                        <p><strong>🩺 Narasumber:</strong> ${ev.speaker}</p>
+                                        <p><strong>🏢 Penyelenggara:</strong> ${ev.organizer}</p>
+                                        <p><strong>📍 Lokasi:</strong> ${ev.location}</p>
+                                        <p><strong>🗓️ Waktu:</strong> ${ev.date} (${ev.time})</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="px-6 pb-6 pt-2">
+                                <div class="flex items-center justify-between text-xs mb-3">
+                                    <span class="text-slate-500">Sisa Kuota:</span>
+                                    <span class="font-bold ${remainingQuota < 10 ? 'text-peach-600' : 'text-sage-700'}">${remainingQuota} dari ${ev.quota} kursi</span>
+                                </div>
+                                <button onclick="registerEvent('${ev.id}')" class="w-full py-3 rounded-2xl font-bold text-xs transition ${isRegistered ? 'bg-sage-100 text-sage-700 border border-sage-300' : 'bg-peach-500 hover:bg-peach-400 text-white shadow-sm'}">
+                                    ${isRegistered ? '✓ Terdaftar (Lihat Tiket)' : 'Daftar Event Sekarang'}
+                                </button>
+                            </div>
+                        </div>
+                        `;
+                    }).join('')}
+                </div>
+            </div>
+            `;
+        }
+
+        function filterEvents(type, value) {
+            if (type === 'city') appState.eventFilterCity = value;
+            if (type === 'category') appState.eventFilterCategory = value;
+            renderCurrentView();
+        }
+
+        function registerEvent(eventId) {
+            const ev = appState.events.find(e => e.id === eventId);
+            if (!ev) return;
+
+            if (!appState.registeredEvents.includes(eventId)) {
+                appState.registeredEvents.push(eventId);
+                saveState();
+                showToast(`Berhasil mendaftar "${ev.title}"!`);
+                renderCurrentView();
+            }
+
+            openModal(`
+                <div class="text-center space-y-4 py-2">
+                    <div class="w-14 h-14 rounded-2xl bg-sage-100 text-sage-600 flex items-center justify-center mx-auto">
+                        <i data-lucide="ticket" class="w-8 h-8"></i>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-bold">E-Tiket Workshop Offline</span>
+                    <h3 class="font-display font-extrabold text-xl text-slate-800">${ev.title}</h3>
+                    <div class="bg-cream-50 border border-cream-200 rounded-2xl p-4 text-left text-xs space-y-2 text-slate-700">
+                        <p><strong>Nama Peserta:</strong> ${appState.userProfile.name}</p>
+                        <p><strong>Tanggal & Jam:</strong> ${ev.date} • ${ev.time}</p>
+                        <p><strong>Lokasi:</strong> ${ev.location}</p>
+                        <p><strong>Narasumber:</strong> ${ev.speaker}</p>
+                        <p><strong>Kode Booking:</strong> <span class="font-mono font-bold text-sage-700">PG-${ev.id.toUpperCase()}-2026</span></p>
+                    </div>
+                    <button onclick="closeModal()" class="w-full py-3 rounded-2xl bg-sage-600 text-white font-bold text-sm">Selesai</button>
+                </div>
+            `);
+        }
+
+        // -------------------- VIEW: EXPERT CORNER --------------------
+        function renderExpertsView() {
+            return `
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
+                <div class="max-w-3xl mb-8">
+                    <span class="px-3 py-1 rounded-full bg-softblue-100 text-softblue-600 text-xs font-bold">🩺 Expert Corner</span>
+                    <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-800 mt-2">Tim Ahli & Konsultan Keluarga ParentGrow</h1>
+                    <p class="text-sm sm:text-base text-slate-600 mt-1">Seluruh kurikulum, video, dan simulasi di ParentGrow disusun oleh psikolog anak, dokter spesialis anak, psikiater remaja, dan konselor keluarga.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    ${EXPERTS_DATA.map(exp => `
+                        <div class="bg-white rounded-3xl p-6 border border-cream-200 shadow-card hover:shadow-soft transition flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-4 mb-4">
+                                    <div class="w-16 h-16 rounded-2xl ${exp.avatarColor} text-white font-display font-extrabold text-xl flex items-center justify-center shrink-0 shadow-sm">
+                                        ${exp.initials}
+                                    </div>
+                                    <div>
+                                        <h3 class="font-display font-bold text-base text-slate-800 leading-snug">${exp.name}</h3>
+                                        <p class="text-xs font-semibold text-sage-600 mt-0.5">${exp.role}</p>
+                                        <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-cream-100 text-slate-600 text-[10px] font-bold">${exp.experience}</span>
+                                    </div>
+                                </div>
+
+                                <p class="text-xs text-slate-600 leading-relaxed mb-4">${exp.bio}</p>
+
+                                <div class="mb-5">
+                                    <p class="text-[11px] font-bold text-slate-500 uppercase mb-2">Topik Keahlian:</p>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        ${exp.topics.map(t => `<span class="px-2.5 py-1 rounded-lg bg-sage-50 text-sage-700 text-[11px] font-semibold">${t}</span>`).join('')}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-cream-100 flex items-center justify-between">
+                                <div class="text-xs text-slate-500">
+                                    <strong>${exp.coursesCount}</strong> Kelas • <strong>${exp.eventsCount}</strong> Event
+                                </div>
+                                <button onclick="navigateTo('academy')" class="px-4 py-2 rounded-xl bg-sage-50 hover:bg-sage-600 text-sage-700 hover:text-white font-bold text-xs transition">
+                                    Lihat Materi →
+                                </button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+            `;
+        }
+
+        // -------------------- VIEW: PROFILE & MULTI-ROLE DASHBOARD --------------------
+        function renderProfileView() {
+            const currentStage = STAGES_DATA.find(s => s.id === appState.userProfile.childStageId) || STAGES_DATA[2];
+            const bookmarkedList = appState.courses.filter(c => appState.bookmarkedCourses.includes(c.id));
+            const registeredEventList = appState.events.filter(e => appState.registeredEvents.includes(e.id));
+
+            return `
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
+                <!-- Role Switcher Banner -->
+                <div class="bg-white rounded-3xl p-6 border border-cream-200 shadow-card mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-softblue-100 text-softblue-600 text-xs font-bold">Simulasi Sistem Multi-Peran</span>
+                        <h1 class="font-display font-extrabold text-2xl text-slate-800 mt-1">Profil & Pusat Kendali Ekosistem</h1>
+                        <p class="text-xs text-slate-500">Pilih peran untuk mencoba pengalaman sebagai Orang Tua, Narasumber Ahli, atau Admin Platform.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="switchRole('parent')" class="px-4 py-2.5 rounded-xl text-xs font-bold transition ${appState.role === 'parent' ? 'bg-sage-600 text-white shadow' : 'bg-cream-100 text-slate-700'}">👨‍👩‍👧 Parent / User</button>
+                        <button onclick="switchRole('expert')" class="px-4 py-2.5 rounded-xl text-xs font-bold transition ${appState.role === 'expert' ? 'bg-sage-600 text-white shadow' : 'bg-cream-100 text-slate-700'}">🩺 Expert (Ahli)</button>
+                        <button onclick="switchRole('admin')" class="px-4 py-2.5 rounded-xl text-xs font-bold transition ${appState.role === 'admin' ? 'bg-sage-600 text-white shadow' : 'bg-cream-100 text-slate-700'}">⚙️ Admin</button>
+                    </div>
+                </div>
+
+                ${appState.role === 'parent' ? `
+                <!-- PARENT DASHBOARD -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Edit Profile & Child Stage -->
+                    <div class="lg:col-span-5">
+                        <form onsubmit="updateParentProfile(event)" class="bg-white rounded-3xl p-6 sm:p-7 border border-cream-200 shadow-card space-y-4">
+                            <h3 class="font-display font-bold text-lg text-slate-800">Profil Keluarga & Tahap Anak</h3>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Nama Orang Tua</label>
+                                <input type="text" id="prof-name" value="${appState.userProfile.name}" class="w-full p-3 rounded-xl bg-cream-50 border border-cream-200 text-sm font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Nama Panggilan Anak</label>
+                                <input type="text" id="prof-child" value="${appState.userProfile.childName}" class="w-full p-3 rounded-xl bg-cream-50 border border-cream-200 text-sm font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Tahap Usia Anak Saat Ini (Untuk Rekomendasi Otomatis)</label>
+                                <select id="prof-stage" class="w-full p-3 rounded-xl bg-cream-50 border border-cream-200 text-sm font-semibold">
+                                    ${STAGES_DATA.map(s => `<option value="${s.id}" ${appState.userProfile.childStageId === s.id ? 'selected' : ''}>${s.title} (${s.ageRange})</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Kota Domisili (Untuk Rekomendasi Event)</label>
+                                <input type="text" id="prof-city" value="${appState.userProfile.city}" class="w-full p-3 rounded-xl bg-cream-50 border border-cream-200 text-sm font-semibold">
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-bold text-sm transition">
+                                Simpan Perubahan Profil
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Learning Progress, Bookmarks, Events -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4 text-center">
+                                <p class="font-display font-extrabold text-2xl text-sage-700">${appState.completedCourses.length}</p>
+                                <p class="text-xs text-slate-600">Kelas Selesai</p>
+                            </div>
+                            <div class="bg-peach-50 border border-peach-200 rounded-2xl p-4 text-center">
+                                <p class="font-display font-extrabold text-2xl text-peach-600">${appState.reflections.length}</p>
+                                <p class="text-xs text-slate-600">Jurnal Refleksi</p>
+                            </div>
+                            <div class="bg-softblue-50 border border-softblue-200 rounded-2xl p-4 text-center">
+                                <p class="font-display font-extrabold text-2xl text-softblue-600">${registeredEventList.length}</p>
+                                <p class="text-xs text-slate-600">Event Diikuti</p>
+                            </div>
+                        </div>
+
+                        <!-- Bookmarked Materials -->
+                        <div class="bg-white rounded-3xl p-6 border border-cream-200 shadow-card">
+                            <h4 class="font-display font-bold text-base text-slate-800 mb-3">🔖 Materi Tersimpan (${bookmarkedList.length})</h4>
+                            ${bookmarkedList.length === 0 ? '<p class="text-xs text-slate-500">Belum ada materi yang disimpan.</p>' : `
+                                <div class="space-y-2.5">
+                                    ${bookmarkedList.map(c => `
+                                        <div class="flex items-center justify-between p-3 rounded-xl bg-cream-50 border border-cream-200">
+                                            <div>
+                                                <p class="text-xs font-bold text-slate-800">${c.title}</p>
+                                                <p class="text-[11px] text-slate-500">${c.category}</p>
+                                            </div>
+                                            <button onclick="openCourseModal('${c.id}')" class="px-3 py-1.5 rounded-lg bg-sage-600 text-white text-xs font-bold">Buka</button>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            `}
+                        </div>
+
+                        <!-- Registered Events -->
+                        <div class="bg-white rounded-3xl p-6 border border-cream-200 shadow-card">
+                            <h4 class="font-display font-bold text-base text-slate-800 mb-3">🎟️ Tiket Event Offline Anda (${registeredEventList.length})</h4>
+                            ${registeredEventList.length === 0 ? '<p class="text-xs text-slate-500">Anda belum mendaftar seminar/workshop offline. <button onclick="navigateTo(\'events\')" class="text-sage-700 font-bold underline">Lihat Jadwal Event</button></p>' : `
+                                <div class="space-y-2.5">
+                                    ${registeredEventList.map(ev => `
+                                        <div class="flex items-center justify-between p-3 rounded-xl bg-peach-50 border border-peach-200">
+                                            <div>
+                                                <p class="text-xs font-bold text-slate-800">${ev.title}</p>
+                                                <p class="text-[11px] text-slate-600">${ev.date} • ${ev.city}</p>
+                                            </div>
+                                            <button onclick="registerEvent('${ev.id}')" class="px-3 py-1.5 rounded-lg bg-peach-500 text-white text-xs font-bold">E-Tiket</button>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                </div>
+                ` : appState.role === 'expert' ? `
+                <!-- EXPERT DASHBOARD -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-card space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <h3 class="font-display font-extrabold text-xl text-slate-800">Workspace Narasumber: Dr. Nadya Rahmawati, M.Psi.</h3>
+                            <p class="text-xs text-slate-500">Kelola modul video edukasi, jadwal workshop, dan jawab pertanyaan orang tua di komunitas.</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="openAddCourseModal()" class="px-4 py-2.5 rounded-xl bg-sage-600 text-white font-bold text-xs">+ Unggah Video Materi</button>
+                            <button onclick="navigateTo('community')" class="px-4 py-2.5 rounded-xl bg-softblue-600 text-white font-bold text-xs">Jawab Diskusi Komunitas</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-5 rounded-2xl bg-sage-50 border border-sage-200">
+                            <p class="text-xs text-slate-500">Total Peserta Kelas Anda</p>
+                            <p class="font-display font-extrabold text-2xl text-sage-700 mt-1">4.150 Orang Tua</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-peach-50 border border-peach-200">
+                            <p class="text-xs text-slate-500">Rating Rata-Rata Materi</p>
+                            <p class="font-display font-extrabold text-2xl text-peach-600 mt-1">4.95 / 5.0 ⭐</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-softblue-50 border border-softblue-200">
+                            <p class="text-xs text-slate-500">Diskusi Terjawab</p>
+                            <p class="font-display font-extrabold text-2xl text-softblue-600 mt-1">128 Topik</p>
+                        </div>
+                    </div>
+                </div>
+                ` : `
+                <!-- ADMIN DASHBOARD -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-card space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <h3 class="font-display font-extrabold text-xl text-slate-800">Admin Ecosystem Control Panel</h3>
+                            <p class="text-xs text-slate-500">Statistik aktivitas pengguna, pengelolaan event offline, dan moderasi komunitas.</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="openAddEventModal()" class="px-4 py-2.5 rounded-xl bg-peach-500 text-white font-bold text-xs">+ Tambah Event Offline</button>
+                            <button onclick="resetDemoData()" class="px-4 py-2.5 rounded-xl bg-cream-200 text-slate-700 font-bold text-xs">Reset Data Prototype</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="p-5 rounded-2xl bg-sage-50 border border-sage-200">
+                            <p class="text-xs text-slate-500">Keluarga Aktif</p>
+                            <p class="font-display font-extrabold text-2xl text-sage-700 mt-1">12.480</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-softblue-50 border border-softblue-200">
+                            <p class="text-xs text-slate-500">Total Modul Academy</p>
+                            <p class="font-display font-extrabold text-2xl text-softblue-600 mt-1">${appState.courses.length} Kelas</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-peach-50 border border-peach-200">
+                            <p class="text-xs text-slate-500">Event Offline Aktif</p>
+                            <p class="font-display font-extrabold text-2xl text-peach-600 mt-1">${appState.events.length} Event</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-cream-100 border border-cream-300">
+                            <p class="text-xs text-slate-500">Utas Komunitas</p>
+                            <p class="font-display font-extrabold text-2xl text-slate-800 mt-1">${appState.communityPosts.length} Diskusi</p>
+                        </div>
+                    </div>
+                </div>
+                `}
+            </div>
+            `;
+        }
+
+        function updateParentProfile(e) {
+            e.preventDefault();
+            appState.userProfile.name = document.getElementById('prof-name').value;
+            appState.userProfile.childName = document.getElementById('prof-child').value;
+            appState.userProfile.childStageId = document.getElementById('prof-stage').value;
+            appState.userProfile.city = document.getElementById('prof-city').value;
+            saveState();
+            updateNavHighlight();
+            showToast('Profil keluarga & rekomendasi tahap usia diperbarui!');
+            renderCurrentView();
+        }
+
+        function openAddCourseModal() {
+            openModal(`
+                <form onsubmit="submitNewCourse(event)" class="space-y-4">
+                    <h3 class="font-display font-extrabold text-xl text-slate-800">Unggah Modul Video Edukasi Baru</h3>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Judul Kelas / Video</label>
+                        <input type="text" id="new-crs-title" required placeholder="Contoh: Membangun Kebiasaan Membaca Sejak Dini" class="w-full p-3 rounded-xl bg-cream-50 border border-cream-200 text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Kategori</label>
+                            <select id="new-crs-cat" class="w-full p-3 rounded-xl bg-cream-50 border border-cream-200 text-xs">
+                                <option value="Positive Parenting">Positive Parenting</option>
+                                <option value="Komunikasi Orang Tua dan Anak">Komunikasi Orang Tua dan Anak</option>
+                                <option value="Fatherhood">Fatherhood</option>
+                                <option value="Digital Parenting">Digital Parenting</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Tahap Usia</label>
+                            <input type="text" id="new-crs-stage" value="Golden Age (3–6 Thn)" class="w-full p-3 rounded-xl bg-cream-50 border border-cream-200 text-xs">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Ringkasan Materi</label>
+                        <textarea id="new-crs-summary" required rows="3" class="w-full p-3 rounded-xl bg-cream-50 border border-cream-200 text-sm"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-2xl bg-sage-600 text-white font-bold text-sm">Publikasikan ke Academy</button>
+                </form>
+            `);
+        }
+
+        function submitNewCourse(e) {
+            e.preventDefault();
+            appState.courses.unshift({
+                id: 'crs-' + Date.now(),
+                title: document.getElementById('new-crs-title').value,
+                category: document.getElementById('new-crs-cat').value,
+                stage: document.getElementById('new-crs-stage').value,
+                instructor: 'Dr. Nadya Rahmawati, M.Psi., Psikolog',
+                duration: '35 Menit • 4 Modul Video',
+                rating: 5.0,
+                students: 1,
+                thumbColor: 'from-sage-500 to-peach-500',
+                summary: document.getElementById('new-crs-summary').value,
+                lessons: ['Pengantar Konsep Dasar', 'Praktik Harian di Rumah', 'Studi Kasus & Tanya Jawab']
+            });
+            saveState();
+            closeModal();
+            showToast('Modul video baru berhasil ditambahkan ke Academy!');
+            navigateTo('academy');
+        }
+
+        function openAddEventModal() {
+            openModal(`
+                <form onsubmit="submitNewEvent(event)" class="space-y-4">
+                    <h3 class="font-display font-extrabold text-xl text-slate-800">Tambah Event / Workshop Offline</h3>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Judul Event</label>
+                        <input type="text" id="new-ev-title" required placeholder="Contoh: Workshop Komunikasi Positif Ayah & Remaja" class="w-full p-3 rounded-xl bg-cream-50 border border-cream-200 text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Kategori</label>
+                            <select id="new-ev-cat" class="w-full p-3 rounded-xl bg-cream-50 border border-cream-200 text-xs">
+                                <option value="Workshop Positive Parenting">Workshop Positive Parenting</option>
+                                <option value="Seminar Parenting">Seminar Parenting</option>
+                                <option value="Kelas Ayah">Kelas Ayah</option>
+                                <option value="Family Bonding Class">Family Bonding Class</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Kota</label>
+                            <select id="new-ev-city" class="w-full p-3 rounded-xl bg-cream-50 border border-cream-200 text-xs">
+                                <option value="Jakarta Selatan">Jakarta Selatan</option>
+                                <option value="Bandung">Bandung</option>
+                                <option value="Surabaya">Surabaya</option>
+                                <option value="Yogyakarta">Yogyakarta</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal</label>
+                            <input type="text" id="new-ev-date" value="Sabtu, 30 Januari 2027" class="w-full p-3 rounded-xl bg-cream-50 border border-cream-200 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Lokasi Gedung</label>
+                            <input type="text" id="new-ev-loc" required placeholder="Nama Tempat & Alamat" class="w-full p-3 rounded-xl bg-cream-50 border border-cream-200 text-xs">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Singkat</label>
+                        <textarea id="new-ev-desc" required rows="2" class="w-full p-3 rounded-xl bg-cream-50 border border-cream-200 text-sm"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-2xl bg-peach-500 text-white font-bold text-sm">Terbitkan Event</button>
+                </form>
+            `);
+        }
+
+        function submitNewEvent(e) {
+            e.preventDefault();
+            appState.events.unshift({
+                id: 'evt-' + Date.now(),
+                title: document.getElementById('new-ev-title').value,
+                category: document.getElementById('new-ev-cat').value,
+                city: document.getElementById('new-ev-city').value,
+                stageTag: 'Semua Usia',
+                organizer: 'ParentGrow Official Hub',
+                location: document.getElementById('new-ev-loc').value,
+                date: document.getElementById('new-ev-date').value,
+                time: '09.00 – 12.00 WIB',
+                quota: 40,
+                registeredCount: 0,
+                speaker: 'Dr. Nadya Rahmawati, M.Psi., Psikolog',
+                popular: true,
+                description: document.getElementById('new-ev-desc').value
+            });
+            saveState();
+            closeModal();
+            showToast('Event offline baru berhasil diterbitkan!');
+            navigateTo('events');
+        }
+
+        function resetDemoData() {
+            localStorage.removeItem('parentgrow_state_v1');
+            appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            updateNavHighlight();
+            renderCurrentView();
+            showToast('Data prototype dikembalikan ke pengaturan awal.', 'info');
+        }
+
+        // ==================== 5. INITIALIZE APP ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            updateNavHighlight();
+            renderCurrentView();
+        });
+    </script>
+</body>
+</html>
